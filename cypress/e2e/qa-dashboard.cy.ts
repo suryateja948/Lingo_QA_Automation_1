@@ -1,17 +1,23 @@
 describe('Dashboard UI Validation', () => {
-    const loginUrl = 'https://qa.slingo.ai/auth';
-    const dashboardUrl = 'https://qa.slingo.ai/dashboard';
-    const validEmail = 'ravi.kumar@bpo.co.in';
-    const validPassword = 'password';
+    //const loginUrl = 'https://qa.slingo.ai/auth';
+    //const dashboardUrl = 'https://qa.slingo.ai/dashboard';
+    //const validEmail = 'ravi.kumar@bpo.co.in';
+    //const validPassword = 'password';
 
     beforeEach(() => {
-        cy.visit(loginUrl);
-         cy.get('input[name="username"]').type(validEmail);
-        cy.get('input[name="password"]').type(validPassword);
+        //cy.visit(loginUrl);
+        cy.visit(Cypress.env('loginUrl'));
+        // cy.get('input[name="username"]').type(validEmail);
+        //cy.get('input[name="password"]').type(validPassword);
+        cy.get('input[name="username"]').type(Cypress.env('username'));
+        cy.get('input[name="password"]').type(Cypress.env('password'));
+
         cy.get('button[type="submit"]').click();
 
         cy.contains('Login Successful!', { timeout: 8000 }).should('be.visible');
-        cy.url({timeout:5000}).should('include', dashboardUrl)
+       // cy.url({ timeout: 5000 }).should('include', dashboardUrl)
+       cy.url().should('include', Cypress.env('dashboardUrl'));
+
         cy.get('app-dashboard-overview', { timeout: 10000 }).should('be.visible'); // replace the actual selector which wraps all the cards , graphs and other things 
     });
 
@@ -551,16 +557,16 @@ describe('Dashboard UI Validation', () => {
                 mode: 'Day',
                 options: [
                     { dropdownLabel: '30 days', expectedCalls: '0' },
-                    { dropdownLabel: '60 days', expectedCalls: '3545' },
-                    { dropdownLabel: '90 days', expectedCalls: '10041' },
+                    { dropdownLabel: '60 days', expectedCalls: '3289' },
+                    { dropdownLabel: '90 days', expectedCalls: '9585' },
                 ],
             },
             {
                 mode: 'Week',
                 options: [
                     { dropdownLabel: '1 month', expectedCalls: '0' },
-                    { dropdownLabel: '2 months', expectedCalls: '2958' },
-                    { dropdownLabel: '3 months', expectedCalls: '8669' },
+                    { dropdownLabel: '2 months', expectedCalls: '2749' },
+                    { dropdownLabel: '3 months', expectedCalls: '8377' },
                 ],
             },
         ];

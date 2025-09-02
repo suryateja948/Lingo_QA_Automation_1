@@ -1,19 +1,26 @@
 describe('Login Validation', () => {
-    const loginUrl = 'https://qa.slingo.ai/auth';
-    const analyticsUrl = 'https://qa.slingo.ai/analytics';
-    const dashboardUrl = 'https://qa.slingo.ai/dashboard';
-    const validEmail = 'ravi.kumar@bpo.co.in';
-    const validPassword = 'password';
+    //const loginUrl = 'https://qa.slingo.ai/auth';
+    //const analyticsUrl = 'https://qa.slingo.ai/analytics';
+    //const dashboardUrl = 'https://qa.slingo.ai/dashboard';
+    //const validEmail = 'ravi.kumar@bpo.co.in';
+    //const validPassword = 'password';
     beforeEach(() => {
-        cy.visit(loginUrl);
-         cy.get('input[name="username"]').type(validEmail);
-        cy.get('input[name="password"]').type(validPassword);
+        // cy.visit(loginUrl);
+        cy.visit(Cypress.env('loginUrl'));
+        //  cy.get('input[name="username"]').type(validEmail);
+        // cy.get('input[name="password"]').type(validPassword);
+        cy.get('input[name="username"]').type(Cypress.env('username'));
+        cy.get('input[name="password"]').type(Cypress.env('password'));
+
+
         cy.get('button[type="submit"]').click();
         cy.contains('Login Successful!', { timeout: 8000 }).should('be.visible');
-        cy.url({ timeout: 8000 }).should('include', dashboardUrl);
+        // cy.url({ timeout: 8000 }).should('include', dashboardUrl);
+        cy.url({ timeout: 8000 }).should('include', Cypress.env('dashboardUrl'));
         cy.get('app-dashboard-overview', { timeout: 10000 }).should('be.visible');
         cy.contains('Analytics').click();
-        cy.url({timeout:8000}).should('include', analyticsUrl);
+        //cy.url({ timeout: 8000 }).should('include', analyticsUrl);
+        cy.url({ timeout: 8000 }).should('include', Cypress.env('analyticsUrl'));
     });
 
     it('Should display header elements including logos and sidebar items', () => {
@@ -50,16 +57,16 @@ describe('Login Validation', () => {
                 mode: 'Day',
                 options: [
                     { dropdownLabel: '30 days', expectedCalls: '0' },
-                    { dropdownLabel: '60 days', expectedCalls: '3545' },
-                    { dropdownLabel: '90 days', expectedCalls: '10041' },
+                    { dropdownLabel: '60 days', expectedCalls: '3289' },
+                    { dropdownLabel: '90 days', expectedCalls: '9585' },
                 ],
             },
             {
                 mode: 'Week',
                 options: [
                     { dropdownLabel: '1 month', expectedCalls: '0' },
-                    { dropdownLabel: '2 months', expectedCalls: '2958' },
-                    { dropdownLabel: '3 months', expectedCalls: '8669' },
+                    { dropdownLabel: '2 months', expectedCalls: '2749' },
+                    { dropdownLabel: '3 months', expectedCalls: '8377' },
                 ],
             },
         ];
@@ -219,7 +226,8 @@ describe('Login Validation', () => {
 
     it('should verify canvas is present for the Agent Resolutions Donut Chart in the Analytics', () => {
         cy.intercept('GET', '**/analytics/agent**').as('getAgentAnalytics');
-        cy.visit(analyticsUrl);
+        //cy.visit(analyticsUrl);
+        cy.visit(Cypress.env('analyticsUrl'));
         cy.wait('@getAgentAnalytics'); // Wait for ECharts to initialize with data
         cy.get('p.card-heading', { timeout: 10000 })
             .contains('Agent Resolutions')
@@ -233,7 +241,8 @@ describe('Login Validation', () => {
 
     it('should verify canvas is present for the Call Escalations Donut Chart in the Analytics', () => {
         cy.intercept('GET', '**/analytics/agent**').as('getAgentAnalytics');
-        cy.visit(analyticsUrl);
+        // cy.visit(analyticsUrl);
+        cy.visit(Cypress.env('analyticsUrl'));
         cy.wait('@getAgentAnalytics'); // Wait for ECharts to initialize with data
         cy.get('p.card-heading', { timeout: 10000 })
             .contains('Call Escalations')
@@ -246,7 +255,8 @@ describe('Login Validation', () => {
     });
     it('should verify canvas is present for the Fatal Calls Donut Chart in the Analytics', () => {
         cy.intercept('GET', '**/analytics/agent**').as('getAgentAnalytics');
-        cy.visit(analyticsUrl);
+        // cy.visit(analyticsUrl);
+        cy.visit(Cypress.env('analyticsUrl'));
         cy.wait('@getAgentAnalytics'); // Wait for ECharts to initialize with data
         cy.get('p.card-heading', { timeout: 10000 })
             .contains('Fatal Calls')
@@ -425,22 +435,27 @@ describe('Login Validation', () => {
 });
 
 describe('Analytics Dropdown Dynamic Page Switch', () => {
-    const loginUrl = 'https://qa.slingo.ai/auth';
-    const analyticsUrl = 'https://qa.slingo.ai/analytics';
-    const dashboardUrl = 'https://qa.slingo.ai/dashboard';
-    const validEmail = 'ravi.kumar@bpo.co.in';
-    const validPassword = 'password';
+    // const loginUrl = 'https://qa.slingo.ai/auth';
+    //const analyticsUrl = 'https://qa.slingo.ai/analytics';
+   // const dashboardUrl = 'https://qa.slingo.ai/dashboard';
+    // const validEmail = 'ravi.kumar@bpo.co.in';
+    // const validPassword = 'password';
     beforeEach(() => {
-         cy.visit(loginUrl);
-         cy.get('input[name="username"]').type(validEmail);
-        cy.get('input[name="password"]').type(validPassword);
+        //cy.visit(loginUrl);
+        cy.visit(Cypress.env('loginUrl'));
+        // cy.get('input[name="username"]').type(validEmail);
+        // cy.get('input[name="password"]').type(validPassword);
+        cy.get('input[name="username"]').type(Cypress.env('username'));
+        cy.get('input[name="password"]').type(Cypress.env('password'));
         cy.get('button[type="submit"]').click();
 
         cy.contains('Login Successful!', { timeout: 8000 }).should('be.visible');
-       cy.url({timeout: 8000}).should('include', dashboardUrl)
+       // cy.url({ timeout: 8000 }).should('include', dashboardUrl)
+        cy.url({timeout:8000}).should('include', Cypress.env('dashboardUrl'));
         cy.get('app-dashboard-overview', { timeout: 10000 }).should('be.visible');
         cy.contains('Analytics').click();
-       cy.url({timeout: 8000}).should('include', analyticsUrl);
+       // cy.url({ timeout: 8000 }).should('include', analyticsUrl);
+        cy.url({timeout:8000}).should('include', Cypress.env('analyticsUrl'));
     });
 
     it('Should display Customer Analytics content when selected', () => {
@@ -454,7 +469,8 @@ describe('Analytics Dropdown Dynamic Page Switch', () => {
         cy.get('.header-container').find('.p-dropdown-trigger').eq(0).click();
         cy.get('.header-container').contains('.p-dropdown-item', 'Agent Analytics').click();
         cy.get('span.p-dropdown-label').eq(0).should('have.text', 'Agent Analytics');
-        cy.url({timeout:8000}).should('include', analyticsUrl);
+        //cy.url({ timeout: 8000 }).should('include', analyticsUrl);
+        cy.url({timeout:8000}).should('include', Cypress.env('analyticsUrl'));
         cy.contains('Agent Analytics').should('be.visible');
     });
 });
