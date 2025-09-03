@@ -1,11 +1,10 @@
-import cypress from "cypress";
-
 describe('Slingo.ai - QA Login Page Test Suite', () => {
   //const loginUrl = 'https://qa.slingo.ai/auth';
 //  const dashboardUrl = 'https://qa.slingo.ai/dashboard';
   //  const validEmail = 'ravi.kumar@bpo.co.in';
   //  const validPassword = 'password';
-
+// Listen for any uncaught exceptions and suppress them
+    
   beforeEach(() => {
     //cy.visit(loginUrl);
     cy.visit(Cypress.env('loginUrl')); 
@@ -93,9 +92,9 @@ cy.visit(Cypress.env('loginUrl'));
 
   // Handle the cross-origin navigation
   cy.origin('https://www.sandlogic.com', () => {
-    // Listen for any uncaught exceptions and suppress them
+    
+// Listen for any uncaught exceptions and suppress them
     cy.on('uncaught:exception', () => false);
-
     // Now, visit the terms of service page
     cy.visit('https://www.sandlogic.com/terms-of-use/'); // Navigate to the page within cy.origin
 
