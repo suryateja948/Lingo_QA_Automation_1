@@ -5,8 +5,8 @@ describe('Login Validation', () => {
     // const validEmail = 'ravi.kumar@bpo.co.in';
     // const validPassword = 'password';
     beforeEach(() => {
-       // cy.visit(loginUrl);
-       cy.visit(Cypress.env('loginUrl'));
+        // cy.visit(loginUrl);
+        cy.visit(Cypress.env('loginUrl'));
         // cy.get('input[name="username"]').type(validEmail);
         // cy.get('input[name="password"]').type(validPassword);
         cy.get('input[name="username"]').type(Cypress.env('username'));

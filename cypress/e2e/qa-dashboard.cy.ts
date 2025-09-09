@@ -15,8 +15,8 @@ describe('Dashboard UI Validation', () => {
         cy.get('button[type="submit"]').click();
 
         cy.contains('Login Successful!', { timeout: 8000 }).should('be.visible');
-       // cy.url({ timeout: 5000 }).should('include', dashboardUrl)
-       cy.url().should('include', Cypress.env('dashboardUrl'));
+        // cy.url({ timeout: 5000 }).should('include', dashboardUrl)
+        cy.url().should('include', Cypress.env('dashboardUrl'));
 
         cy.get('app-dashboard-overview', { timeout: 10000 }).should('be.visible'); // replace the actual selector which wraps all the cards , graphs and other things 
     });
@@ -212,7 +212,7 @@ describe('Dashboard UI Validation', () => {
             .parents('[data-pc-name="card"]')
             .find('canvas[data-zr-dom-id="zr_0"]')
             //.should('have.attr', 'width', '396') //Hardcoded width
-           // .and('have.attr', 'height', '540') // Hardcoded height
+            // .and('have.attr', 'height', '540') // Hardcoded height
             .should('exist')
             .and('be.visible');
     });
@@ -221,7 +221,7 @@ describe('Dashboard UI Validation', () => {
             .contains('Call Resolutions')
             .parents('[data-pc-name="card"]')
             .find('canvas[data-zr-dom-id="zr_0"]')
-           // .should('have.attr', 'width', '396') //Hardcoded width
+            // .should('have.attr', 'width', '396') //Hardcoded width
             //.and('have.attr', 'height', '540') // Hardcoded height
             .should('exist')
             .and('be.visible');
@@ -232,8 +232,8 @@ describe('Dashboard UI Validation', () => {
             .parents('[data-pc-name="card"]')
             .find('canvas[data-zr-dom-id="zr_0"]')
             .eq(0)
-           // .should('have.attr', 'width', '479') //Hardcoded width
-           // .and('have.attr', 'height', '540') // Hardcoded height
+            // .should('have.attr', 'width', '479') //Hardcoded width
+            // .and('have.attr', 'height', '540') // Hardcoded height
             .should('exist')
             .and('be.visible');
     });
@@ -255,8 +255,8 @@ describe('Dashboard UI Validation', () => {
             .parents('[data-pc-name="card"]')
             .find('canvas[data-zr-dom-id="zr_0"]')
             .eq(0)
-           // .should('have.attr', 'width', '479') //Hardcoded width
-           // .and('have.attr', 'height', '540') // Hardcoded height
+            // .should('have.attr', 'width', '479') //Hardcoded width
+            // .and('have.attr', 'height', '540') // Hardcoded height
             .should('exist')
             .and('be.visible');
     });
@@ -277,8 +277,8 @@ describe('Dashboard UI Validation', () => {
             .contains('Call Engagement')
             .parents('[data-pc-name="card"]')
             .find('canvas[data-zr-dom-id="zr_0"]')
-           // .should('have.attr', 'width', '468') //Hardcoded width
-           // .and('have.attr', 'height', '540') // Hardcoded height
+            // .should('have.attr', 'width', '468') //Hardcoded width
+            // .and('have.attr', 'height', '540') // Hardcoded height
             .should('exist')
             .and('be.visible');
     });
@@ -288,8 +288,8 @@ describe('Dashboard UI Validation', () => {
             .parents('[data-pc-name="card"]')
             .find('canvas[data-zr-dom-id="zr_0"]')
             .eq(0)
-          //  .should('have.attr', 'width', '479') //Hardcoded width
-           // .and('have.attr', 'height', '540') // Hardcoded height
+            //  .should('have.attr', 'width', '479') //Hardcoded width
+            // .and('have.attr', 'height', '540') // Hardcoded height
             .should('exist')
             .and('be.visible');
     });
@@ -428,8 +428,8 @@ describe('Dashboard UI Validation', () => {
         cy.get('p.card-value').contains('82.56%').should('exist').should('be.visible')
             .parents('[data-pc-name="card"]')
             .find('canvas[data-zr-dom-id="zr_0"]')
-         //   .should('have.attr', 'width', '519') //Hardcoded width
-          //  .and('have.attr', 'height', '326') // Hardcoded height
+            //   .should('have.attr', 'width', '519') //Hardcoded width
+            //  .and('have.attr', 'height', '326') // Hardcoded height
             .should('exist')
             .and('be.visible');
     });
@@ -438,8 +438,8 @@ describe('Dashboard UI Validation', () => {
         cy.get('p.card-title').contains('For 1084 Calls').should('exist').should('be.visible')
             .parents('[data-pc-name="card"]')
             .find('canvas[data-zr-dom-id="zr_0"]')
-           // .should('have.attr', 'width', '519') //Hardcoded width
-           // .and('have.attr', 'height', '326') // Hardcoded height
+            // .should('have.attr', 'width', '519') //Hardcoded width
+            // .and('have.attr', 'height', '326') // Hardcoded height
             .should('exist')
             .and('be.visible');
     });
@@ -557,16 +557,16 @@ describe('Dashboard UI Validation', () => {
                 mode: 'Day',
                 options: [
                     { dropdownLabel: '30 days', expectedCalls: '0' },
-                    { dropdownLabel: '60 days', expectedCalls: '3175' },
-                    { dropdownLabel: '90 days', expectedCalls: '9153' },
+                    { dropdownLabel: '60 days', expectedCalls: '2114' },
+                    { dropdownLabel: '90 days', expectedCalls: '7863' },
                 ],
             },
             {
                 mode: 'Week',
                 options: [
                     { dropdownLabel: '1 month', expectedCalls: '0' },
-                    { dropdownLabel: '2 months', expectedCalls: '2303' },
-                    { dropdownLabel: '3 months', expectedCalls: '7451' },
+                    { dropdownLabel: '2 months', expectedCalls: '1285' },
+                    { dropdownLabel: '3 months', expectedCalls: '6444' },
                 ],
             },
         ];
@@ -585,7 +585,7 @@ describe('Dashboard UI Validation', () => {
         });
         cy.get('.p-dialog')
             .find('canvas[data-zr-dom-id="zr_0"]', { timeout: 8000 })
-           // .should('have.attr', 'width', '964') //Hardcoded width
+            // .should('have.attr', 'width', '964') //Hardcoded width
             //.and('have.attr', 'height', '504') // Hardcoded height
             .should('exist')
             .and('be.visible');

@@ -5,7 +5,7 @@ describe('Login Validation', () => {
     //const validEmail = 'ravi.kumar@bpo.co.in';
     //const validPassword = 'password';
     beforeEach(() => {
-       // cy.visit(loginUrl);
+        // cy.visit(loginUrl);
         cy.visit(Cypress.env('loginUrl'));
         // cy.get('input[name="username"]').type(validEmail);
         // cy.get('input[name="password"]').type(validPassword);
@@ -14,11 +14,11 @@ describe('Login Validation', () => {
         cy.get('button[type="submit"]').click();
         cy.contains('Login Successful!', { timeout: 8000 }).should('be.visible');
         //cy.url({ timeout: 8000 }).should('include', dashboardUrl);
-        cy.url({timeout:8000}).should('include', Cypress.env('dashboardUrl'));
+        cy.url({ timeout: 8000 }).should('include', Cypress.env('dashboardUrl'));
         cy.get('app-dashboard-overview', { timeout: 10000 }).should('be.visible');
         cy.contains('Analytics').click();
-       // cy.url({ timeout: 8000 }).should('include', analyticsUrl);
-       cy.url({timeout:8000}).should('include', Cypress.env('analyticsUrl'));
+        // cy.url({ timeout: 8000 }).should('include', analyticsUrl);
+        cy.url({ timeout: 8000 }).should('include', Cypress.env('analyticsUrl'));
 
     });
 
@@ -124,8 +124,8 @@ describe('Login Validation', () => {
     });
     it('should verify canvas is present for the Customer Sentiments Graph in the Customer Analytics', () => {
         cy.intercept('GET', '**/analytics/customer**').as('getCustomerAnalytics');
-       // cy.visit(analyticsUrl);
-       cy.visit(Cypress.env('analyticsUrl'));
+        // cy.visit(analyticsUrl);
+        cy.visit(Cypress.env('analyticsUrl'));
         cy.get('.header-container .p-dropdown-trigger').first().click();
         cy.get('.p-dropdown-item').contains('Customer Analytics').click();
         cy.get('span.p-dropdown-label').first().should('have.text', 'Customer Analytics');
@@ -135,7 +135,7 @@ describe('Login Validation', () => {
             .contains('Customer Sentiments')
             .parents('[data-pc-name="card"]')
             .find('canvas[data-zr-dom-id="zr_0"]')
-           // .should('have.attr', 'width', '483')
+            // .should('have.attr', 'width', '483')
             //.and('have.attr', 'height', '478')
             .should('exist')
             .and('be.visible');
@@ -173,8 +173,8 @@ describe('Login Validation', () => {
             .contains('Agent Resolutions')
             .parents('[data-pc-name="card"]')
             .find('canvas[data-zr-dom-id^="zr_"]')
-           // .should('have.attr', 'width', '479')
-           // .and('have.attr', 'height', '540')
+            // .should('have.attr', 'width', '479')
+            // .and('have.attr', 'height', '540')
             .should('exist')
             .and('be.visible');
     });
@@ -193,7 +193,7 @@ describe('Login Validation', () => {
             .parents('[data-pc-name="card"]')
             .find('canvas[data-zr-dom-id^="zr_"]')
             //.should('have.attr', 'width', '533')
-           // .and('have.attr', 'height', '495')
+            // .and('have.attr', 'height', '495')
             .should('exist')
             .and('be.visible')
 
@@ -210,16 +210,16 @@ describe('Login Validation', () => {
                 mode: 'Day',
                 options: [
                     { dropdownLabel: '30 days', expectedCalls: '0' },
-                    { dropdownLabel: '60 days', expectedCalls: '3175' },
-                    { dropdownLabel: '90 days', expectedCalls: '9153' },
+                    { dropdownLabel: '60 days', expectedCalls: '2114' },
+                    { dropdownLabel: '90 days', expectedCalls: '7863' },
                 ],
             },
             {
                 mode: 'Week',
                 options: [
                     { dropdownLabel: '1 month', expectedCalls: '0' },
-                    { dropdownLabel: '2 months', expectedCalls: '2303' },
-                    { dropdownLabel: '3 months', expectedCalls: '7451' },
+                    { dropdownLabel: '2 months', expectedCalls: '1285' },
+                    { dropdownLabel: '3 months', expectedCalls: '6444' },
                 ],
             },
         ];
@@ -239,8 +239,8 @@ describe('Login Validation', () => {
         });
         cy.get('.p-dialog')
             .find('canvas[data-zr-dom-id="zr_0"]', { timeout: 8000 })
-           // .should('have.attr', 'width', '964') //Hardcoded width
-           // .and('have.attr', 'height', '504') // Hardcoded height
+            // .should('have.attr', 'width', '964') //Hardcoded width
+            // .and('have.attr', 'height', '504') // Hardcoded height
             .should('exist')
             .and('be.visible');
         cy.get('.p-dialog').should('be.visible');

@@ -1,11 +1,11 @@
 describe('Login Validation', () => {
-   // const loginUrl = 'https://qa.slingo.ai/auth';
-   // const conversationUrl = 'https://qa.slingo.ai/conversation';
+    // const loginUrl = 'https://qa.slingo.ai/auth';
+    // const conversationUrl = 'https://qa.slingo.ai/conversation';
     //const dashboardUrl = 'https://qa.slingo.ai/dashboard';
     // const validEmail = 'ravi.kumar@bpo.co.in';
     // const validPassword = 'password';
     beforeEach(() => {
-       // cy.visit(loginUrl);
+        // cy.visit(loginUrl);
         cy.visit(Cypress.env('loginUrl'));
         // cy.get('input[name="username"]').type(validEmail);
         // cy.get('input[name="password"]').type(validPassword);
@@ -13,12 +13,12 @@ describe('Login Validation', () => {
         cy.get('input[name="password"]').type(Cypress.env('password'));
         cy.get('button[type="submit"]').click();
         cy.contains('Login Successful!', { timeout: 8000 }).should('be.visible');
-       // cy.url({ timeout: 8000 }).should('include', dashboardUrl)
-       cy.url({timeout:8000}).should('include', Cypress.env('dashboardUrl'));
+        // cy.url({ timeout: 8000 }).should('include', dashboardUrl)
+        cy.url({ timeout: 8000 }).should('include', Cypress.env('dashboardUrl'));
         cy.contains('Conversations').click();
         cy.get('app-conversation', { timeout: 10000 }).should('be.visible');
-      //  cy.url({ timeout: 8000 }).should('include', conversationUrl)
-      cy.url({timeout:8000}).should('include', Cypress.env('conversationUrl'));
+        //  cy.url({ timeout: 8000 }).should('include', conversationUrl)
+        cy.url({ timeout: 8000 }).should('include', Cypress.env('conversationUrl'));
     });
 
     it('should open Disposition dropdown and verify options', () => {
