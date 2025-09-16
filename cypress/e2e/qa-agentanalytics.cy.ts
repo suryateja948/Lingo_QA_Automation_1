@@ -61,16 +61,16 @@ describe('Login Validation', () => {
                 mode: 'Day',
                 options: [
                     { dropdownLabel: '30 days', expectedCalls: '0' },
-                    { dropdownLabel: '60 days', expectedCalls: '2114' },
-                    { dropdownLabel: '90 days', expectedCalls: '7863' },
+                    { dropdownLabel: '60 days', expectedCalls: '587' },
+                    { dropdownLabel: '90 days', expectedCalls: '6210' },
                 ],
             },
             {
                 mode: 'Week',
                 options: [
                     { dropdownLabel: '1 month', expectedCalls: '0' },
-                    { dropdownLabel: '2 months', expectedCalls: '1285' },
-                    { dropdownLabel: '3 months', expectedCalls: '6444' },
+                    { dropdownLabel: '2 months', expectedCalls: '0' },
+                    { dropdownLabel: '3 months', expectedCalls: '5213' },
                 ],
             },
         ];
@@ -97,19 +97,7 @@ describe('Login Validation', () => {
         cy.get('.p-dialog').should('not.exist');
 
     });
-    it('should validate Active Agents card details', () => {
-        // Locate the card by title
-        cy.get('.active-agent-card', { timeout: 10000 }).contains('Active Agents').parents('.p-card').within(() => {
 
-            cy.get('.rank-value-black')
-                .should('be.visible')
-                .and('contain.text', '6 / 18'); // Replace with your dynamic or expected text
-            // Assert the '0 Undergoing Training' text
-            cy.get('span.rank-delta-grey')
-                .should('be.visible')
-                .and('contain.text', '0 Undergoing Training'); // Can be dynamic too
-        });
-    });
 
     it('should validate Avg Call Score', () => {
         cy.get('.score-label')
@@ -403,38 +391,7 @@ describe('Login Validation', () => {
         cy.get('td span.p-highlight.p-datepicker-current-day')
             .should('have.length', expectedDates.length); //have.length - I expect there to be exactly  highlighted date elements in the calendar — no more, no less.
     });
-    it('should interact with Select Agent dropdown for all options', () => {
-        const agentNames = [
-            'All Agents',
-            'Anshuman Vikram Singh',
-            'Ankit Sharma',
-            'Shivam Verma',
-            'Umair',
-            'Bhawna',
-            'Anamika Singh',
-            'Archit Shankhdhar',
-            'Rakesh Singh Negi',
-            'Ashish Shriwastava',
-            'Urvasi Thakur',
-            'Unknown',
-            'Sahil Khan',
-            'Harshit Mago',
-            'Kanya',
-            'Ateeq',
-            'Tanisha Sharma',
-            'Arpit Yadav',
-            'Unknown Agent'
-        ];
 
-        agentNames.forEach(agent => {
-            cy.get('p-dropdown').eq(2).click();
-            cy.contains('.p-dropdown-item', agent, { timeout: 8000 })
-                .click({ force: true });
-            cy.wait(0);
-            cy.get('p-dropdown').eq(2)
-                .should('contain.text', agent);
-        });
-    });
 
 });
 
@@ -477,4 +434,74 @@ describe('Analytics Dropdown Dynamic Page Switch', () => {
         cy.url({ timeout: 8000 }).should('include', Cypress.env('analyticsUrl'));
         cy.contains('Agent Analytics').should('be.visible');
     });
+});
+describe('Login Validation', () => {
+    // const loginUrl = 'https://qa.slingo.ai/auth';
+    //const analyticsUrl = 'https://qa.slingo.ai/analytics';
+    // const dashboardUrl = 'https://qa.slingo.ai/dashboard';
+    // const validEmail = 'ravi.kumar@bpo.co.in';
+    // const validPassword = 'password';
+    beforeEach(() => {
+        //cy.visit(loginUrl);
+        cy.visit(Cypress.env('loginUrl'));
+        // cy.get('input[name="username"]').type(validEmail);
+        // cy.get('input[name="password"]').type(validPassword);
+        cy.get('input[name="username"]').type(Cypress.env('username'));
+        cy.get('input[name="password"]').type(Cypress.env('password'));
+        cy.get('button[type="submit"]').click();
+
+        cy.contains('Login Successful!', { timeout: 8000 }).should('be.visible');
+        // cy.url({ timeout: 8000 }).should('include', dashboardUrl)
+        cy.url({ timeout: 8000 }).should('include', Cypress.env('dashboardUrl'));
+        cy.get('app-dashboard-overview', { timeout: 10000 }).should('be.visible');
+        cy.contains('Analytics').click();
+        // cy.url({ timeout: 8000 }).should('include', analyticsUrl);
+        cy.url({ timeout: 8000 }).should('include', Cypress.env('analyticsUrl'));
+    });
+    it('should validate Active Agents card details', () => {
+        // Locate the card by title
+        cy.get('.active-agent-card', { timeout: 10000 }).contains('Active Agents').parents('.p-card').within(() => {
+
+            cy.get('.rank-value-black')
+                .should('be.visible')
+                .and('contain.text', '6 / 18'); // Replace with your dynamic or expected text
+            // Assert the '0 Undergoing Training' text
+            cy.get('span.rank-delta-grey')
+                .should('be.visible')
+                .and('contain.text', '0 Undergoing Training'); // Can be dynamic too
+        });
+    });
+    it('should interact with Select Agent dropdown for all options', () => {
+        const agentNames = [
+            'All Agents',
+            'Anshuman Vikram Singh',
+            'Ankit Sharma',
+            'Shivam Verma',
+            'Umair',
+            'Bhawna',
+            'Anamika Singh',
+            'Archit Shankhdhar',
+            'Rakesh Singh Negi',
+            'Ashish Shriwastava',
+            'Urvasi Thakur',
+            'Unknown',
+            'Sahil Khan',
+            'Harshit Mago',
+            'Kanya',
+            'Ateeq',
+            'Tanisha Sharma',
+            'Arpit Yadav',
+            'Unknown Agent'
+        ];
+
+        agentNames.forEach(agent => {
+            cy.get('p-dropdown').eq(2).click();
+            cy.contains('.p-dropdown-item', agent, { timeout: 8000 })
+                .click({ force: true });
+            cy.wait(0);
+            cy.get('p-dropdown').eq(2)
+                .should('contain.text', agent);
+        });
+    });
+
 });

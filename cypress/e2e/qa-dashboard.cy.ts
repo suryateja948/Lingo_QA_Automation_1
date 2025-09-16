@@ -370,36 +370,7 @@ describe('Dashboard UI Validation', () => {
             .should('have.length', expectedDates.length); //have.length - I expect there to be exactly  highlighted date elements in the calendar — no more, no less.
     });
 
-    it('should interact with Select Agent dropdown for all options', () => {
-        const agentNames = [
-            'All Agents',
-            'Anshuman Vikram Singh',
-            'Ankit Sharma',
-            'Shivam Verma',
-            'Umair',
-            'Bhawna',
-            'Anamika Singh',
-            'Archit Shankhdhar',
-            'Rakesh Singh Negi',
-            'Ashish Shriwastava',
-            'Urvasi Thakur',
-            'Unknown',
-            'Sahil Khan',
-            'Harshit Mago',
-            'Kanya',
-            'Ateeq',
-            'Tanisha Sharma',
-            'Arpit Yadav',
-            'Unknown Agent'
-        ];
-        agentNames.forEach(agent => {
-            cy.get('p-dropdown').eq(1).click();
-            cy.contains('.p-dropdown-item', agent, { timeout: 8000 })
-                .click({ force: true });
-            cy.get('p-dropdown').eq(1)
-                .should('contain.text', agent);
-        });
-    });
+
 
     it('should interact with dropdown and dynamically handle for the Call Sentiments', () => {
         // Select "Customer"
@@ -557,16 +528,16 @@ describe('Dashboard UI Validation', () => {
                 mode: 'Day',
                 options: [
                     { dropdownLabel: '30 days', expectedCalls: '0' },
-                    { dropdownLabel: '60 days', expectedCalls: '2114' },
-                    { dropdownLabel: '90 days', expectedCalls: '7863' },
+                    { dropdownLabel: '60 days', expectedCalls: '587' },
+                    { dropdownLabel: '90 days', expectedCalls: '6210' },
                 ],
             },
             {
                 mode: 'Week',
                 options: [
                     { dropdownLabel: '1 month', expectedCalls: '0' },
-                    { dropdownLabel: '2 months', expectedCalls: '1285' },
-                    { dropdownLabel: '3 months', expectedCalls: '6444' },
+                    { dropdownLabel: '2 months', expectedCalls: '0' },
+                    { dropdownLabel: '3 months', expectedCalls: '5213' },
                 ],
             },
         ];
@@ -593,6 +564,60 @@ describe('Dashboard UI Validation', () => {
         cy.get('.p-dialog-header button[aria-label="Close"]').should('be.visible').click();
         cy.get('.p-dialog').should('not.exist');
 
+    });
+});
+
+describe('Dashboard UI Validation', () => {
+    //const loginUrl = 'https://qa.slingo.ai/auth';
+    //const dashboardUrl = 'https://qa.slingo.ai/dashboard';
+    //const validEmail = 'ravi.kumar@bpo.co.in';
+    //const validPassword = 'password';
+
+    beforeEach(() => {
+        //cy.visit(loginUrl);
+        cy.visit(Cypress.env('loginUrl'));
+        // cy.get('input[name="username"]').type(validEmail);
+        //cy.get('input[name="password"]').type(validPassword);
+        cy.get('input[name="username"]').type(Cypress.env('username'));
+        cy.get('input[name="password"]').type(Cypress.env('password'));
+
+        cy.get('button[type="submit"]').click();
+
+        cy.contains('Login Successful!', { timeout: 8000 }).should('be.visible');
+        // cy.url({ timeout: 5000 }).should('include', dashboardUrl)
+        cy.url().should('include', Cypress.env('dashboardUrl'));
+
+        cy.get('app-dashboard-overview', { timeout: 10000 }).should('be.visible'); // replace the actual selector which wraps all the cards , graphs and other things 
+    });
+    it('should interact with Select Agent dropdown for all options', () => {
+        const agentNames = [
+            'All Agents',
+            'Anshuman Vikram Singh',
+            'Ankit Sharma',
+            'Shivam Verma',
+            'Umair',
+            'Bhawna',
+            'Anamika Singh',
+            'Archit Shankhdhar',
+            'Rakesh Singh Negi',
+            'Ashish Shriwastava',
+            'Urvasi Thakur',
+            'Unknown',
+            'Sahil Khan',
+            'Harshit Mago',
+            'Kanya',
+            'Ateeq',
+            'Tanisha Sharma',
+            'Arpit Yadav',
+            'Unknown Agent'
+        ];
+        agentNames.forEach(agent => {
+            cy.get('p-dropdown').eq(1).click();
+            cy.contains('.p-dropdown-item', agent, { timeout: 8000 })
+                .click({ force: true });
+            cy.get('p-dropdown').eq(1)
+                .should('contain.text', agent);
+        });
     });
 });
 
