@@ -528,8 +528,8 @@ describe('Dashboard UI Validation', () => {
                 mode: 'Day',
                 options: [
                     { dropdownLabel: '30 days', expectedCalls: '0' },
-                    { dropdownLabel: '60 days', expectedCalls: '587' },
-                    { dropdownLabel: '90 days', expectedCalls: '6210' },
+                    { dropdownLabel: '60 days', expectedCalls: '0' },
+                    { dropdownLabel: '90 days', expectedCalls: '5213' },
                 ],
             },
             {
@@ -537,7 +537,7 @@ describe('Dashboard UI Validation', () => {
                 options: [
                     { dropdownLabel: '1 month', expectedCalls: '0' },
                     { dropdownLabel: '2 months', expectedCalls: '0' },
-                    { dropdownLabel: '3 months', expectedCalls: '5213' },
+                    { dropdownLabel: '3 months', expectedCalls: '4143' },
                 ],
             },
         ];

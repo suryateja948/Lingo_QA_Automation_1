@@ -144,7 +144,7 @@ describe('Slingo.ai - QA Login Page Test Suite', () => {
     cy.contains('Login Failed!').should('be.visible')
   });
 
-  it('11.Should show password required error and disable login when password is empty', () => {
+  it('11.Should show password required error and disable login when email is entered without password', () => {
     //cy.visit('https://qa.slingo.ai/auth');
     cy.visit(Cypress.env('loginUrl'));
     //cy.get('input[name="username"]').type(validEmail);
