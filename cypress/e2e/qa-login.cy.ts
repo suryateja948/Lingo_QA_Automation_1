@@ -1,32 +1,18 @@
 describe('Slingo.ai - QA Login Page Test Suite', () => {
-  //const loginUrl = 'https://qa.slingo.ai/auth';
-  //  const dashboardUrl = 'https://qa.slingo.ai/dashboard';
-  //  const validEmail = 'ravi.kumar@bpo.co.in';
-  //  const validPassword = 'password';
-  // Listen for any uncaught exceptions and suppress them
-
   beforeEach(() => {
-    //cy.visit(loginUrl);
     cy.visit(Cypress.env('loginUrl'));
-
   });
 
-  it('1. Should login successfully with valid credentials', () => {
-    //cy.visit(loginUrl);
+  it("1. Should successfully authenticate the user when valid credentials are provided", () => {
     cy.visit(Cypress.env('loginUrl'));
-    // cy.get('input[name="username"]').type(validEmail);
-    // cy.get('input[name="password"]').type(validPassword);
     cy.get('input[name="username"]').type(Cypress.env('username'));
     cy.get('input[name="password"]').type(Cypress.env('password'));
     cy.get('button[type="submit"]').click();
     cy.contains('Login Successful!', { timeout: 5000 }).should('be.visible');
-    // cy.url({timeout:5000}).should('include', dashboardUrl)
     cy.url({ timeout: 5000 }).should('include', Cypress.env('dashboardUrl'));
-
   });
 
-  it('2.Should show validations and keep login button disabled when fields are empty', () => {
-    // cy.visit(loginUrl);
+  it("2. Should display validation messages and keep the login button disabled when the input fields are left empty", () => {
     cy.visit(Cypress.env('loginUrl'));
     cy.get('input[name="username"]').focus().blur();
     cy.get('input[name="password"]').focus().blur();
@@ -35,13 +21,10 @@ describe('Slingo.ai - QA Login Page Test Suite', () => {
       'Password must be at least 8 characters, with 1 uppercase, 1 lowercase, 1 number, and 1 special character!'
     ).should('be.visible');
     cy.get('button[type="submit"]').should('be.disabled');
-
   });
 
-  it('3. Should show password validation if only email is entered', () => {
-    // cy.visit(loginUrl);
+  it("3. Should display a password validation message and keep the login button disabled when only the email is entered", () => {
     cy.visit(Cypress.env('loginUrl'));
-    //cy.get('input[name="username"]').type(validEmail);
     cy.get('input[name="username"]').type(Cypress.env('username'));
     cy.get('input[name="password"]').focus().blur();
     cy.contains(
@@ -50,19 +33,15 @@ describe('Slingo.ai - QA Login Page Test Suite', () => {
     cy.get('button[type="submit"]').should('be.disabled')
   });
 
-  it('4. Should show email validation if only password is entered', () => {
-    //cy.visit(loginUrl);
+  it("4. Should display an email validation message and keep the login button disabled when only the password is entered", () => {
     cy.visit(Cypress.env('loginUrl'));
     cy.get('input[name="username"]').focus().blur();
     cy.contains('Email is required !!').should('be.visible')
-    //cy.get('input[type="password"]').type(validPassword);
     cy.get('input[name="password"]').type(Cypress.env('password'));
     cy.get('button[type="submit"]').should('be.disabled')
-
   });
 
-  it('5. Should show password as visible when eye icon is open', () => {
-    // cy.visit(loginUrl);
+  it("5. Should display the password in plain text when the eye icon is toggled open", () => {
     cy.visit(Cypress.env('loginUrl'));
     cy.get('input[name="password"]')
       .as('passwordField') // Alias for reuse
@@ -72,8 +51,7 @@ describe('Slingo.ai - QA Login Page Test Suite', () => {
     cy.get('@passwordField').should('have.value', 'SomePass@123');
   });
 
-  it('6. Should hide password when eye icon is closed', () => {
-    // cy.visit(loginUrl);
+  it("6. Should mask the password input when the eye icon is toggled closed", () => {
     cy.visit(Cypress.env('loginUrl'));
     cy.get('input[name="password"]')
       .as('passwordField')
@@ -85,19 +63,14 @@ describe('Slingo.ai - QA Login Page Test Suite', () => {
     cy.get('@passwordField').should('have.value', 'SomePass@123');
   });
 
-  it('7. Should navigate to Terms of Service and verify content without cross-origin failure', () => {
-    // First, visit your login page (or any page that has the links)
-    //cy.visit(loginUrl);
+  it("7. Should navigate to the Terms of Service page and verify its content without triggering a cross-origin error", () => {
     cy.visit(Cypress.env('loginUrl'));
-
     // Handle the cross-origin navigation
     cy.origin('https://www.sandlogic.com', () => {
-
       // Listen for any uncaught exceptions and suppress them
       cy.on('uncaught:exception', () => false);
       // Now, visit the terms of service page
       cy.visit('https://www.sandlogic.com/terms-of-use/'); // Navigate to the page within cy.origin
-
       // Perform assertions
       cy.url().should('include', '/terms-of-use');
       cy.contains('Terms').should('exist');
@@ -105,27 +78,20 @@ describe('Slingo.ai - QA Login Page Test Suite', () => {
   });
 
   it('8. Should navigate to Privacy Policy page and verify content without cross-origin failure', () => {
-    // First, visit your login page (or any page that has the links)
-    //  cy.visit(loginUrl);
-    //cy.visit(Cypress.env('loginUrl')); 
-
+    cy.visit(Cypress.env('loginUrl'));
     // Handle the cross-origin navigation
     cy.origin('https://www.sandlogic.com', () => {
       // Listen for any uncaught exceptions and suppress them
       cy.on('uncaught:exception', () => false);
-
       // Now, visit the privacy policy page
       cy.visit('https://www.sandlogic.com/privacy-policy/'); // Navigate to the page within cy.origin
-
       // Perform assertions
       cy.url().should('include', '/privacy-policy');
       cy.contains('privacy').should('exist');
     });
   });
 
-
-  it('9. Should show validation error for invalid email format and keep login disabled', () => {
-    //cy.visit('https://qa.slingo.ai/auth');
+  it("9. should display an email validation error and keep the login button disabled when an invalid email format is entered", () => {
     cy.visit(Cypress.env('loginUrl'));
     cy.get('input[name="username"]').type('invalidemail').focus().blur();
     cy.get('input[name="password"]').type('SomePass@123');
@@ -135,8 +101,7 @@ describe('Slingo.ai - QA Login Page Test Suite', () => {
     cy.get('button[type="submit"]').should('be.disabled');
   });
 
-  it('10. Should not log in with invalid credentials', () => {
-    //cy.visit(loginUrl);
+  it("10. should display a login failure message when invalid credentials are provided", () => {
     cy.visit(Cypress.env('loginUrl'));
     cy.get('input[name="username"]').type('ravi.kumar@gmail.co.in');
     cy.get('input[name="password"]').type('password@123');
@@ -144,10 +109,8 @@ describe('Slingo.ai - QA Login Page Test Suite', () => {
     cy.contains('Login Failed!').should('be.visible')
   });
 
-  it('11.Should show password required error and disable login when email is entered without password', () => {
-    //cy.visit('https://qa.slingo.ai/auth');
+  it("11. should display a password required error and keep the login button disabled when only the email is entered", () => {
     cy.visit(Cypress.env('loginUrl'));
-    //cy.get('input[name="username"]').type(validEmail);
     cy.get('input[name="username"]').type(Cypress.env('username'));
     cy.get('input[name="password"]').focus().blur();
     cy.get('small.p-error', { timeout: 5000 })
@@ -156,16 +119,13 @@ describe('Slingo.ai - QA Login Page Test Suite', () => {
     cy.get('button[type="submit"]').should('be.disabled');
   });
 
-  it('12.Should show Email required error and keep login disabled when password is entered without email', () => {
-    //cy.visit('https://qa.slingo.ai/auth');
+  it("12. should display an email required error and keep the login button disabled when only the password is entered", () => {
     cy.visit(Cypress.env('loginUrl'));
     cy.get('input[name="username"]').focus().blur();
     cy.get('small.p-error', { timeout: 5000 })
       .should('be.visible')
       .and('contain.text', 'Email is required !!');
-    // cy.get('input[name="password"]').type(validPassword);
     cy.get('input[name="password"]').type(Cypress.env('password'));
     cy.get('button[type="submit"]').should('be.disabled');
   });
 });
-

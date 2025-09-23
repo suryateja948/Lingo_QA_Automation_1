@@ -1,28 +1,18 @@
 describe('Login Validation', () => {
-    //const loginUrl = 'https://qa.slingo.ai/auth';
-    const analyticsUrl = 'https://qa.slingo.ai/analytics';
-    //const dashboardUrl = 'https://qa.slingo.ai/dashboard';
-    //const validEmail = 'ravi.kumar@bpo.co.in';
-    //const validPassword = 'password';
     beforeEach(() => {
-        // cy.visit(loginUrl);
         cy.visit(Cypress.env('loginUrl'));
-        // cy.get('input[name="username"]').type(validEmail);
-        // cy.get('input[name="password"]').type(validPassword);
         cy.get('input[name="username"]').type(Cypress.env('username'));
         cy.get('input[name="password"]').type(Cypress.env('password'));
         cy.get('button[type="submit"]').click();
         cy.contains('Login Successful!', { timeout: 8000 }).should('be.visible');
-        //cy.url({ timeout: 8000 }).should('include', dashboardUrl);
         cy.url({ timeout: 8000 }).should('include', Cypress.env('dashboardUrl'));
         cy.get('app-dashboard-overview', { timeout: 10000 }).should('be.visible');
         cy.contains('Analytics').click();
-        // cy.url({ timeout: 8000 }).should('include', analyticsUrl);
         cy.url({ timeout: 8000 }).should('include', Cypress.env('analyticsUrl'));
 
     });
 
-    it('Should display Customer Analytics content when selected', () => {
+    it("should display the Customer Analytics content correctly when selected", () => {
         cy.get('.header-container .p-dropdown-trigger').first().click();
         cy.get('.p-dropdown-item').contains('Customer Analytics').click();
         cy.get('span.p-dropdown-label').first().should('have.text', 'Customer Analytics');
@@ -46,7 +36,7 @@ describe('Login Validation', () => {
         cy.get('.header-bar').contains('Service Calls').should('be.visible');
     });
 
-    it('should validate Calls card', () => {
+    it("should validate that the Calls card displays the correct title, values, and metrics", () => {
         cy.get('.header-container .p-dropdown-trigger').first().click();
         cy.get('.p-dropdown-item').contains('Customer Analytics').click();
         cy.get('span.p-dropdown-label').first().should('have.text', 'Customer Analytics');
@@ -63,7 +53,7 @@ describe('Login Validation', () => {
             });
     });
 
-    it('should validate Follow-up Calls Card', () => {
+    it("should validate that the Follow-up Calls card displays the correct title, values, and metrics", () => {
         cy.get('.header-container .p-dropdown-trigger').first().click();
         cy.get('.p-dropdown-item').contains('Customer Analytics').click();
         cy.get('span.p-dropdown-label').first().should('have.text', 'Customer Analytics');
@@ -78,7 +68,7 @@ describe('Login Validation', () => {
             });
     });
 
-    it('should validate Disconnected Calls Card', () => {
+    it("should validate that the Disconnected Calls card displays the correct title, values, and metrics", () => {
         cy.get('.header-container .p-dropdown-trigger').first().click();
         cy.get('.p-dropdown-item').contains('Customer Analytics').click();
         cy.get('span.p-dropdown-label').first().should('have.text', 'Customer Analytics');
@@ -93,7 +83,7 @@ describe('Login Validation', () => {
             });
     });
 
-    it('should validate Call Escalations Card', () => {
+    it("should validate that the Call Escalations card displays the correct title, values, and metrics", () => {
         cy.get('.header-container .p-dropdown-trigger').first().click();
         cy.get('.p-dropdown-item').contains('Customer Analytics').click();
         cy.get('span.p-dropdown-label').first().should('have.text', 'Customer Analytics');
@@ -108,7 +98,7 @@ describe('Login Validation', () => {
             });
     });
 
-    it('should validate Fatal Calls Card', () => {
+    it("should validate that the Fatal Calls card displays the correct title, values, and metrics", () => {
         cy.get('.header-container .p-dropdown-trigger').first().click();
         cy.get('.p-dropdown-item').contains('Customer Analytics').click();
         cy.get('span.p-dropdown-label').first().should('have.text', 'Customer Analytics');
@@ -122,9 +112,9 @@ describe('Login Validation', () => {
                 cy.get('span.value-text').should('contain.text', '74');
             });
     });
-    it('should verify canvas is present for the Customer Sentiments Graph in the Customer Analytics', () => {
+
+    it("should verify that the canvas for the Customer Sentiments graph in Customer Analytics is present", () => {
         cy.intercept('GET', '**/analytics/customer**').as('getCustomerAnalytics');
-        // cy.visit(analyticsUrl);
         cy.visit(Cypress.env('analyticsUrl'));
         cy.get('.header-container .p-dropdown-trigger').first().click();
         cy.get('.p-dropdown-item').contains('Customer Analytics').click();
@@ -135,8 +125,6 @@ describe('Login Validation', () => {
             .contains('Customer Sentiments')
             .parents('[data-pc-name="card"]')
             .find('canvas[data-zr-dom-id="zr_0"]')
-            // .should('have.attr', 'width', '483')
-            //.and('have.attr', 'height', '478')
             .should('exist')
             .and('be.visible');
 
@@ -159,10 +147,8 @@ describe('Login Validation', () => {
         });
     });
 
-
-    it('should verify canvas is present for the Agent Resolutions Donut Chart in the Customer Analytics', () => {
+    it("should verify that the canvas for the Agent Resolutions Donut Chart in Customer Analytics is present", () => {
         cy.intercept('GET', '**/analytics/customer**').as('getCustomerAnalytics');
-        //cy.visit(analyticsUrl);
         cy.visit(Cypress.env('analyticsUrl'));
         cy.get('.header-container .p-dropdown-trigger').first().click();
         cy.get('.p-dropdown-item').contains('Customer Analytics').click();
@@ -173,15 +159,12 @@ describe('Login Validation', () => {
             .contains('Agent Resolutions')
             .parents('[data-pc-name="card"]')
             .find('canvas[data-zr-dom-id^="zr_"]')
-            // .should('have.attr', 'width', '479')
-            // .and('have.attr', 'height', '540')
             .should('exist')
             .and('be.visible');
     });
 
-    it('should verify canvas is present for the Conversations - Language Chart in the Customer Analytics', () => {
+    it("should verify that the canvas for the Conversations - Language Chart in Customer Analytics is present", () => {
         cy.intercept('GET', '**/analytics/customer**').as('getCustomerAnalytics');
-        //cy.visit(analyticsUrl)
         cy.visit(Cypress.env('analyticsUrl'));
         cy.get('.header-container .p-dropdown-trigger').first().click();
         cy.get('.p-dropdown-item').contains('Customer Analytics').click();
@@ -192,15 +175,11 @@ describe('Login Validation', () => {
             .contains('Conversations - Language')
             .parents('[data-pc-name="card"]')
             .find('canvas[data-zr-dom-id^="zr_"]')
-            //.should('have.attr', 'width', '533')
-            // .and('have.attr', 'height', '495')
             .should('exist')
             .and('be.visible')
+    });
 
-    })
-
-    it('should display correct total calls for all Day and Week combinations in Tenure Analysis', () => {
-        // Open Tenure Analysis modal
+    it("should verify that total calls are displayed correctly for all Day and Week combinations in Tenure Analysis", () => {
         cy.get('button[ptooltip="Tenure Analysis"]').should('be.visible').click();
         cy.get('.p-dialog').should('be.visible');
         cy.get('.p-dialog-header').should('contain.text', 'Tenure Analysis');
@@ -239,8 +218,6 @@ describe('Login Validation', () => {
         });
         cy.get('.p-dialog')
             .find('canvas[data-zr-dom-id="zr_0"]', { timeout: 8000 })
-            // .should('have.attr', 'width', '964') //Hardcoded width
-            // .and('have.attr', 'height', '504') // Hardcoded height
             .should('exist')
             .and('be.visible');
         cy.get('.p-dialog').should('be.visible');
@@ -248,7 +225,7 @@ describe('Login Validation', () => {
         cy.get('.p-dialog').should('not.exist');
     });
 
-    it('should interact with dropdown and dynamically handle calendar in the Customer Analytics', () => {
+    it("should interact with the dropdown and dynamically handle the calendar in Customer Analytics correctly", () => {
         cy.get('.header-container .p-dropdown-trigger').first().click();
         cy.get('.p-dropdown-item').contains('Customer Analytics').click();
         cy.get('span.p-dropdown-label').first().should('have.text', 'Customer Analytics');
@@ -261,15 +238,11 @@ describe('Login Validation', () => {
         cy.get('p-dropdown').eq(1).click();
         cy.contains('.p-dropdown-item', 'Last Week').click({ force: true });
         cy.get('p-dropdown').eq(1).should('contain.text', 'Last Week')
-
         cy.get('p-dropdown').eq(1).click();
-
         // Step 2: Select 'Week Range'
         cy.contains('.p-dropdown-item', 'Week Range').click({ force: true });
-
         // Step 3: Assert dropdown shows selected text
         cy.get('p-dropdown').eq(1).should('contain.text', 'Week Range');
-
         // Step 4: Click on calendar input to open week picker
         cy.get('div.calendar-container p-calendar input.p-inputtext', { timeout: 10000 })
             .should('exist')
@@ -283,7 +256,7 @@ describe('Login Validation', () => {
         cy.get('.p-datepicker').should('be.visible');
     });
 
-    it('should interact with Select Agent dropdown for all options', () => {
+    it("should interact with the Select Agent dropdown and handle all available options correctly", () => {
         cy.get('.header-container .p-dropdown-trigger').first().click();
         cy.get('.p-dropdown-item').contains('Customer Analytics').click();
         cy.get('span.p-dropdown-label').first().should('have.text', 'Customer Analytics');
@@ -320,13 +293,11 @@ describe('Login Validation', () => {
         });
     });
 
-    it('Test Case -1: Calendar Navigation (Prev/Next, Month, Year)', () => {
-
+    it("should navigate the calendar correctly using previous/next buttons and select month and year", () => {
         cy.get('.header-container .p-dropdown-trigger').first().click();
         cy.get('.p-dropdown-item').contains('Customer Analytics').click();
         cy.get('span.p-dropdown-label').first().should('have.text', 'Customer Analytics');
         cy.contains('Customer Analytics').should('be.visible');
-
         cy.get('p-calendar input.p-inputtext').eq(0).click();
 
         // Step 2: Click previous month
@@ -344,7 +315,7 @@ describe('Login Validation', () => {
         cy.get('body').click(0, 0); // Click top-left corner (outside calendar)
     });
 
-    it('should highlight July 16 to July 22, 2025 Week Range Functionality', () => {
+    it("should highlight the week range from July 16 to July 22, 2025 correctly", () => {
         // Click on the Date Range calendar input (assuming it's eq(1), update if needed)
         cy.get('.header-container .p-dropdown-trigger').first().click();
         cy.get('.p-dropdown-item').contains('Customer Analytics').click();

@@ -1,27 +1,15 @@
 describe('Dashboard UI Validation', () => {
-    //const loginUrl = 'https://qa.slingo.ai/auth';
-    //const dashboardUrl = 'https://qa.slingo.ai/dashboard';
-    //const validEmail = 'ravi.kumar@bpo.co.in';
-    //const validPassword = 'password';
-
     beforeEach(() => {
-        //cy.visit(loginUrl);
         cy.visit(Cypress.env('loginUrl'));
-        // cy.get('input[name="username"]').type(validEmail);
-        //cy.get('input[name="password"]').type(validPassword);
         cy.get('input[name="username"]').type(Cypress.env('username'));
         cy.get('input[name="password"]').type(Cypress.env('password'));
-
         cy.get('button[type="submit"]').click();
-
         cy.contains('Login Successful!', { timeout: 8000 }).should('be.visible');
-        // cy.url({ timeout: 5000 }).should('include', dashboardUrl)
         cy.url().should('include', Cypress.env('dashboardUrl'));
-
-        cy.get('app-dashboard-overview', { timeout: 10000 }).should('be.visible'); // replace the actual selector which wraps all the cards , graphs and other things 
+        cy.get('app-dashboard-overview', { timeout: 10000 }).should('be.visible');
     });
 
-    it('Should display header elements including logos and sidebar items', () => {
+    it("should display all header elements, including logos and sidebar items, correctly", () => {
         cy.get('img.logo').should('be.visible');
         cy.get('img.iccs-logo').should('be.visible');
         cy.contains('Dashboard').should('exist');
@@ -47,9 +35,10 @@ describe('Dashboard UI Validation', () => {
         cy.contains('span.rank-value', '6/18').should('be.visible');
         cy.contains('span.rank-delta-grey', '0 Undergoing Training').should('be.visible');
     });
-    it('should validate Calls card', () => {
+
+    it("should validate that the Calls card displays correct title, values, and metrics", () => {
         cy.get('p.card-title')
-            .filter((_i, el) => el.innerText.trim() === 'Calls') //This filters and returns only those elements whose visible text is exactly to particular Text
+            .filter((_i, el) => el.innerText.trim() === 'Calls')
             .first()
             .should('be.visible')
             .closest('[data-pc-name="card"]')
@@ -59,7 +48,8 @@ describe('Dashboard UI Validation', () => {
                 cy.get('span.disconnected').should('have.text', '201');
             });
     });
-    it('should validate Fatal Calls card', () => {
+
+    it("should validate that the Fatal Calls card displays correct title, values, and metrics", () => {
         cy.get('p.card-title')
             .filter((_i, el) => el.innerText.trim() === 'Fatal Calls')
             .first()
@@ -69,7 +59,8 @@ describe('Dashboard UI Validation', () => {
                 cy.get('span.value-text').should('contain.text', '74');
             });
     });
-    it('should validate Total Call Duration Calls card', () => {
+
+    it("should validate that the Total Call Duration card displays correct title and values", () => {
         cy.get('p.card-title')
             .filter((_i, el) => el.innerText.trim() === 'Total Call Duration')
             .first()
@@ -83,7 +74,8 @@ describe('Dashboard UI Validation', () => {
                     });
             });
     });
-    it('should validate Average Handle Time  card', () => {
+
+    it("should validate that the Average Handle Time card displays correct title and values", () => {
         cy.get('p.card-title')
             .filter((_i, el) => el.innerText.trim() === 'Average Handle Time')
             .first()
@@ -97,7 +89,8 @@ describe('Dashboard UI Validation', () => {
                     });
             });
     });
-    it('should validate Average Long Hold card', () => {
+
+    it("should validate that the Average Long Hold card displays correct title and values", () => {
         cy.get('p.card-title')
             .filter((_i, el) => el.innerText.trim() === 'Average Long Hold')
             .first()
@@ -111,7 +104,8 @@ describe('Dashboard UI Validation', () => {
                     });
             });
     });
-    it('should validate Call Transfers card', () => {
+
+    it("should validate that the Call Transfers card displays correct title and values", () => {
         cy.get('p.card-title')
             .filter((_i, el) => el.innerText.trim() === 'Call Transfers')
             .first()
@@ -125,7 +119,8 @@ describe('Dashboard UI Validation', () => {
                     });
             });
     });
-    it('should validate Call Escalations card', () => {
+
+    it("should validate that the Call Escalations card displays correct title and values", () => {
         cy.get('p.card-title')
             .filter((_i, el) => el.innerText.trim() === 'Call Escalations')
             .first()
@@ -139,7 +134,8 @@ describe('Dashboard UI Validation', () => {
                     });
             });
     });
-    it('should validate Average Conversation card', () => {
+
+    it("should validate that the Average Conversation card displays correct title and values", () => {
         cy.get('p.card-title')
             .filter((_i, el) => el.innerText.trim() === 'Average Conversation')
             .first()
@@ -153,7 +149,8 @@ describe('Dashboard UI Validation', () => {
                     });
             });
     });
-    it('should validate CSAT Score card', () => {
+
+    it("should validate that the CSAT Score card displays correct title and values", () => {
         cy.get('p.card-title')
             .filter((_i, el) => el.innerText.trim() === 'CSAT Score')
             .first()
@@ -167,7 +164,8 @@ describe('Dashboard UI Validation', () => {
                     });
             });
     });
-    it('should validate GCP Score card', () => {
+
+    it("should validate that the GCP Score card displays correct title and values", () => {
         cy.get('p.card-title')
             .filter((_i, el) => el.innerText.trim() === 'GCP Score')
             .first()
@@ -182,7 +180,7 @@ describe('Dashboard UI Validation', () => {
             });
     });
 
-    it('should validate Avg Call Score', () => {
+    it("should validate that the Avg Call Score card displays correct title and values", () => {
         cy.get('.score-item')
             .contains('.score-label', 'Avg Call Score')
             .parents('.score-item')
@@ -191,7 +189,7 @@ describe('Dashboard UI Validation', () => {
             .should('be.visible')
     });
 
-    it('should validate Avg Script Compliance Score card', () => {
+    it("should validate that the Avg Script Compliance Score card displays correct title and values", () => {
         cy.get('.score-label')
             .contains('Avg Script Compliance Score')
             .should('be.visible')
@@ -206,38 +204,35 @@ describe('Dashboard UI Validation', () => {
             });
     });
 
-    it('should verify canvas is present for Call Types chart', () => {
+    it("should verify that the canvas for the Call Types chart is present", () => {
         cy.get('p.card-heading', { timeout: 10000 })
             .contains('Call Types')
             .parents('[data-pc-name="card"]')
             .find('canvas[data-zr-dom-id="zr_0"]')
-            //.should('have.attr', 'width', '396') //Hardcoded width
-            // .and('have.attr', 'height', '540') // Hardcoded height
             .should('exist')
             .and('be.visible');
     });
-    it('should verify canvas is present for Call Resolutions chart', () => {
+
+    it("should verify that the canvas for the Call Resolutions chart is present", () => {
         cy.get('p.card-heading', { timeout: 10000 })
             .contains('Call Resolutions')
             .parents('[data-pc-name="card"]')
             .find('canvas[data-zr-dom-id="zr_0"]')
-            // .should('have.attr', 'width', '396') //Hardcoded width
-            //.and('have.attr', 'height', '540') // Hardcoded height
             .should('exist')
             .and('be.visible');
     });
-    it('should verify canvas is present for Call Dispositions chart', () => {
+
+    it("should verify that the canvas for the Call Dispositions chart is present", () => {
         cy.get('p.card-heading', { timeout: 10000 })
             .contains('Call Dispositions')
             .parents('[data-pc-name="card"]')
             .find('canvas[data-zr-dom-id="zr_0"]')
             .eq(0)
-            // .should('have.attr', 'width', '479') //Hardcoded width
-            // .and('have.attr', 'height', '540') // Hardcoded height
             .should('exist')
             .and('be.visible');
     });
-    it('should render the Sub Call Dispositions for Connected', () => {
+
+    it("should verify that the Sub Call Dispositions for Connected are rendered correctly", () => {
         cy.contains('Sub Call Dispositions for Connected')
             .parents('[data-pc-name="card"]')
             .within(() => {
@@ -249,18 +244,18 @@ describe('Dashboard UI Validation', () => {
                     .and('be.visible')
             });
     });
-    it('should verify canvas is present for Call Keywords chart', () => {
+
+    it("should verify that the canvas for the Call Keywords chart is present", () => {
         cy.get('p.card-heading', { timeout: 10000 })
             .contains('Call Keywords')
             .parents('[data-pc-name="card"]')
             .find('canvas[data-zr-dom-id="zr_0"]')
             .eq(0)
-            // .should('have.attr', 'width', '479') //Hardcoded width
-            // .and('have.attr', 'height', '540') // Hardcoded height
             .should('exist')
             .and('be.visible');
     });
-    it('should render the Sub Call Keywords for Base Onboarding', () => {
+
+    it("should verify that the Sub Call Keywords for Base Onboarding are rendered correctly", () => {
         cy.contains('Sub Call Keywords for Base Onboarding')
             .parents('[data-pc-name="card"]')
             .within(() => {
@@ -272,28 +267,27 @@ describe('Dashboard UI Validation', () => {
                     .and('be.visible')
             });
     });
-    it('should verify canvas is present for Call Engagement chart', () => {
+
+    it("should verify that the canvas for the Call Engagement chart is present", () => {
         cy.get('p.card-heading', { timeout: 10000 })
             .contains('Call Engagement')
             .parents('[data-pc-name="card"]')
             .find('canvas[data-zr-dom-id="zr_0"]')
-            // .should('have.attr', 'width', '468') //Hardcoded width
-            // .and('have.attr', 'height', '540') // Hardcoded height
             .should('exist')
             .and('be.visible');
     });
-    it('should verify canvas is present for Fatal Distribution chart', () => {
+
+    it("should verify that the canvas for the Fatal Distribution chart is present", () => {
         cy.get('p.card-heading', { timeout: 10000 })
             .contains('Fatal Distribution')
             .parents('[data-pc-name="card"]')
             .find('canvas[data-zr-dom-id="zr_0"]')
             .eq(0)
-            //  .should('have.attr', 'width', '479') //Hardcoded width
-            // .and('have.attr', 'height', '540') // Hardcoded height
             .should('exist')
             .and('be.visible');
     });
-    it('should render the Sub Fatal Distribution for Fatal Calls graph', () => {
+
+    it("should verify that the Sub Fatal Distribution for Fatal Calls graph is rendered correctly", () => {
         cy.contains('Sub Fatal Distribution for Fatal Calls')
             .parents('[data-pc-name="card"]')
             .within(() => {
@@ -304,7 +298,8 @@ describe('Dashboard UI Validation', () => {
                     .and('be.visible')
             });
     });
-    it('should interact with dropdown and dynamically handle calendar for specific options', () => {
+
+    it("should interact with the dropdown and dynamically handle the calendar based on the selected option", () => {
         cy.get('p-dropdown').eq(0).click();
         cy.contains('.p-dropdown-item', 'Today').click({ force: true });
         cy.get('p-dropdown').eq(0).should('contain.text', 'Today')
@@ -326,15 +321,14 @@ describe('Dashboard UI Validation', () => {
             .should('exist')
             .and('be.visible')
             .click();
-
-
         cy.get('p-dropdown').eq(0).click();
         cy.contains('.p-dropdown-item', 'Date Range').click({ force: true });
         cy.get('p-dropdown').eq(0).should('contain.text', 'Date Range')
         cy.get('p-calendar[placeholder*="Select date range"] input').should('exist').and('be.visible').click();
         cy.get('.p-datepicker').should('be.visible');
     });
-    it('Test Case -1: Calendar Navigation (Prev/Next, Month, Year)', () => {
+
+    it("should navigate the calendar correctly using previous/next buttons and select month and year", () => {
         cy.get('p-calendar input.p-inputtext').eq(0).click();
 
         // Step 2: Click previous month
@@ -352,7 +346,7 @@ describe('Dashboard UI Validation', () => {
         cy.get('body').click(0, 0); // Click top-left corner (outside calendar)
     });
 
-    it('should highlight July 16 to July 22, 2025 Week Range Functionality', () => {
+    it("should highlight the week range from July 16 to July 22, 2025 correctly", () => {
         cy.get('p-calendar input.p-inputtext').eq(0).click();
         // Assert calendar is showing July 2025
         cy.get('.p-datepicker-month').should('contain.text', 'July');
@@ -370,9 +364,7 @@ describe('Dashboard UI Validation', () => {
             .should('have.length', expectedDates.length); //have.length - I expect there to be exactly  highlighted date elements in the calendar — no more, no less.
     });
 
-
-
-    it('should interact with dropdown and dynamically handle for the Call Sentiments', () => {
+    it("should interact with the dropdown and dynamically handle the Call Sentiments selection correctly", () => {
         // Select "Customer"
         cy.get('p-dropdown').eq(2).click();
         cy.contains('.p-dropdown-item', 'Customer', { timeout: 8000 }).should('be.visible').click();
@@ -388,33 +380,29 @@ describe('Dashboard UI Validation', () => {
             .contains('Call Sentiments')
             .parents('[data-pc-name="card"]')
             .find('canvas[data-zr-dom-id="zr_0"]', { timeout: 8000 })
-            //.should('have.attr', 'width', '519')
-            //.and('have.attr', 'height', '337')
             .and('be.visible');
     });
 
-    it('should interact with dropdown and dynamically handle for the Avg Call Scores', () => {
+    it("should interact with the dropdown and dynamically handle the Avg Call Scores selection correctly", () => {
         cy.get('p.card-heading').contains('Avg Call Scores').should('exist').should('be.visible')
         cy.get('p.card-title').contains('Overall Avg Call Score').should('exist').should('be.visible')
         cy.get('p.card-value').contains('82.56%').should('exist').should('be.visible')
             .parents('[data-pc-name="card"]')
             .find('canvas[data-zr-dom-id="zr_0"]')
-            //   .should('have.attr', 'width', '519') //Hardcoded width
-            //  .and('have.attr', 'height', '326') // Hardcoded height
             .should('exist')
             .and('be.visible');
     });
-    it('should interact with dropdown and dynamically handle for the Avg Handling Time', () => {
+
+    it("should interact with the dropdown and dynamically handle the Avg Handling Time selection correctly", () => {
         cy.get('p.card-heading').contains('Avg Handling Time').should('exist').should('be.visible')
         cy.get('p.card-title').contains('For 1084 Calls').should('exist').should('be.visible')
             .parents('[data-pc-name="card"]')
             .find('canvas[data-zr-dom-id="zr_0"]')
-            // .should('have.attr', 'width', '519') //Hardcoded width
-            // .and('have.attr', 'height', '326') // Hardcoded height
             .should('exist')
             .and('be.visible');
     });
-    it('should display the cards for Agent Performance - Best, Average and Worst', () => {
+
+    it("should display the Agent Performance cards for Best, Average, and Worst correctly", () => {
         cy.get('p.card-heading').contains('Agent Performance - Best, Average and Worst')
             .should('exist').should('be.visible');
         cy.get('p.card-title').contains('Total Agents')
@@ -493,7 +481,7 @@ describe('Dashboard UI Validation', () => {
             });
     });
 
-    it('should render the Cumulative SOP Graph canvas', () => {
+    it("should verify that the Cumulative SOP Graph canvas is rendered correctly", () => {
         cy.contains('Cumulative SOP Graph')
             .should('exist')
             .parents('[data-pc-name="card"]')
@@ -505,7 +493,8 @@ describe('Dashboard UI Validation', () => {
 
             });
     });
-    it('should render the Cumulative Call Duration Graph', () => {
+
+    it("should verify that the Cumulative Call Duration Graph is rendered correctly", () => {
         cy.contains('Call Duration Graph')
             .should('exist')
             .parents('[data-pc-name="card"]')
@@ -517,7 +506,8 @@ describe('Dashboard UI Validation', () => {
 
             });
     });
-    it('should display correct total calls for all Day and Week combinations in Tenure Analysis', () => {
+
+    it("should verify that the total calls are displayed correctly for all Day and Week combinations in Tenure Analysis", () => {
         // Open Tenure Analysis modal
         cy.get('button[ptooltip="Tenure Analysis"]').should('be.visible').click();
         cy.get('.p-dialog').should('be.visible');
@@ -556,8 +546,6 @@ describe('Dashboard UI Validation', () => {
         });
         cy.get('.p-dialog')
             .find('canvas[data-zr-dom-id="zr_0"]', { timeout: 8000 })
-            // .should('have.attr', 'width', '964') //Hardcoded width
-            //.and('have.attr', 'height', '504') // Hardcoded height
             .should('exist')
             .and('be.visible');
         cy.get('.p-dialog').should('be.visible');
@@ -568,28 +556,17 @@ describe('Dashboard UI Validation', () => {
 });
 
 describe('Dashboard UI Validation', () => {
-    //const loginUrl = 'https://qa.slingo.ai/auth';
-    //const dashboardUrl = 'https://qa.slingo.ai/dashboard';
-    //const validEmail = 'ravi.kumar@bpo.co.in';
-    //const validPassword = 'password';
-
     beforeEach(() => {
-        //cy.visit(loginUrl);
         cy.visit(Cypress.env('loginUrl'));
-        // cy.get('input[name="username"]').type(validEmail);
-        //cy.get('input[name="password"]').type(validPassword);
         cy.get('input[name="username"]').type(Cypress.env('username'));
         cy.get('input[name="password"]').type(Cypress.env('password'));
-
         cy.get('button[type="submit"]').click();
-
         cy.contains('Login Successful!', { timeout: 8000 }).should('be.visible');
-        // cy.url({ timeout: 5000 }).should('include', dashboardUrl)
         cy.url().should('include', Cypress.env('dashboardUrl'));
-
         cy.get('app-dashboard-overview', { timeout: 10000 }).should('be.visible'); // replace the actual selector which wraps all the cards , graphs and other things 
     });
-    it('should interact with Select Agent dropdown for all options', () => {
+
+    it("should interact with the Select Agent dropdown and handle all available options correctly", () => {
         const agentNames = [
             'All Agents',
             'Anshuman Vikram Singh',

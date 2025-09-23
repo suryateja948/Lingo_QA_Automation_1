@@ -1,28 +1,18 @@
 describe('Login Validation', () => {
-    //const loginUrl = 'https://qa.slingo.ai/auth';
-    // const conversationUrl = 'https://qa.slingo.ai/conversation';
-    //const dashboardUrl = 'https://qa.slingo.ai/dashboard';
-    // const validEmail = 'ravi.kumar@bpo.co.in';
-    // const validPassword = 'password';
     beforeEach(() => {
-        // cy.visit(loginUrl);
         cy.visit(Cypress.env('loginUrl'));
-        // cy.get('input[name="username"]').type(validEmail);
-        // cy.get('input[name="password"]').type(validPassword);
         cy.get('input[name="username"]').type(Cypress.env('username'));
         cy.get('input[name="password"]').type(Cypress.env('password'));
         cy.get('button[type="submit"]').click();
         cy.contains('Login Successful!', { timeout: 8000 }).should('be.visible');
-        //cy.url({ timeout: 8000 }).should('include', dashboardUrl)
         cy.url({ timeout: 8000 }).should('include', Cypress.env('dashboardUrl'));
         cy.contains('Conversations').click();
         cy.get('app-conversation', { timeout: 10000 }).should('be.visible');
-        // cy.url({ timeout: 8000 }).should('include', conversationUrl);
         cy.url({ timeout: 8000 }).should('include', Cypress.env('conversationUrl'));
 
     });
 
-    it('Should display header elements including logos and sidebar items', () => {
+    it("should display all header elements, including logos and sidebar items, correctly", () => {
         cy.get('img.logo').should('be.visible');
         cy.get('img.iccs-logo').should('be.visible');
         cy.contains('Dashboard').should('exist');
@@ -41,7 +31,8 @@ describe('Login Validation', () => {
         cy.get('.header-bar').contains('GS1 India').should('be.visible');
         cy.get('.header-bar').contains('Service Calls').should('be.visible');
     });
-    it('should display correct total calls for all Day and Week combinations in Tenure Analysis', () => {
+
+    it("should verify that total calls are displayed correctly for all Day and Week combinations in Tenure Analysis", () => {
         // Open Tenure Analysis modal
         cy.get('button[ptooltip="Tenure Analysis"]').should('be.visible').click();
         cy.get('.p-dialog').should('be.visible');
@@ -81,8 +72,6 @@ describe('Login Validation', () => {
         });
         cy.get('.p-dialog')
             .find('canvas[data-zr-dom-id="zr_0"]', { timeout: 10000 })
-            // .should('have.attr', 'width', '964') //Hardcoded width      
-            // .and('have.attr', 'height', '504') // Hardcoded height       
             .should('exist')
             .and('be.visible');
         cy.get('.p-dialog').should('be.visible');
@@ -91,7 +80,7 @@ describe('Login Validation', () => {
 
     });
 
-    it('should interact with dropdown and dynamically handle calendar for specific options', () => {
+    it("should interact with the dropdown and dynamically handle the calendar based on the selected option", () => {
         cy.get('p-dropdown').eq(0).click();
         cy.contains('.p-dropdown-item', 'Today').click({ force: true });
         cy.get('p-dropdown').eq(0).should('contain.text', 'Today')
@@ -113,8 +102,6 @@ describe('Login Validation', () => {
             .should('exist')
             .and('be.visible')
             .click();
-
-
         cy.get('p-dropdown').eq(0).click();
         cy.contains('.p-dropdown-item', 'Date Range').click({ force: true });
         cy.get('p-dropdown').eq(0).should('contain.text', 'Date Range')
@@ -122,7 +109,7 @@ describe('Login Validation', () => {
         cy.get('.p-datepicker').should('be.visible');
     });
 
-    it('should interact with Select Agent dropdown for all options', () => {
+    it("should interact with the Select Agent dropdown and handle all available options correctly", () => {
         const agentNames = [
             'All Agents',
             'Anshuman Vikram Singh',
@@ -155,25 +142,25 @@ describe('Login Validation', () => {
         });
     });
 
-    it('Test Case -1: Calendar Navigation (Prev/Next, Month, Year)', () => {
+    it("should navigate the calendar correctly using previous/next buttons and select month and year", () => {
         cy.get('p-calendar input.p-inputtext').eq(0).click();
 
-        // Step 2: Click previous month
+        //  Click previous month
         cy.get('.p-datepicker-prev').click();
 
-        // Step 3: Click next month twice
+        //  Click next month twice
         cy.get('.p-datepicker-next').click();
         cy.get('.p-datepicker-next').click();
 
-        // Step 4: Click month (e.g., July) to open month popup
+        //  Click month (e.g., July) to open month popup
         cy.get('button.p-datepicker-month').click();
 
-        // Step 5: Click year (e.g., 2025) to open year popup
+        //  Click year (e.g., 2025) to open year popup
         cy.get('button.p-datepicker-year').click();
         cy.get('body').click(0, 0); // Click top-left corner (outside calendar)
     });
 
-    it('should highlight July 16 to July 22, 2025 Week Range Functionality', () => {
+    it("should highlight the week range from July 16 to July 22, 2025 correctly", () => {
         cy.get('p-calendar input.p-inputtext').eq(0).click();
         // Assert calendar is showing July 2025
         cy.get('.p-datepicker-month').should('contain.text', 'July');
@@ -191,7 +178,7 @@ describe('Login Validation', () => {
             .should('have.length', expectedDates.length); //have.length - I expect there to be exactly  highlighted date elements in the calendar — no more, no less.
     });
 
-    it('should toggle both Disconnected Calls and Manual Audit ON and OFF', () => {
+    it("should toggle the Disconnected Calls and Manual Audit options ON and OFF correctly", () => {
         // Disconnected Calls Toggle ON
         cy.get('#disconnectedToggle')
             .as('disconnected')
@@ -217,7 +204,7 @@ describe('Login Validation', () => {
             .should('not.be.checked');
     });
 
-    it('should display the search input and search icon', () => {
+    it("should display the search input field and the search icon correctly", () => {
         cy.get('app-conversation .search-container').within(() => {
             cy.get('input[placeholder="Search"]')  // corrected placeholder
                 .should('exist')
@@ -229,8 +216,7 @@ describe('Login Validation', () => {
         });
     });
 
-    it('should display correct heading and call count', () => {
-        //cy.url({ timeout: 8000 }).should('include', conversationUrl);
+    it("should display the correct heading and call count accurately", () => {
         cy.url({ timeout: 8000 }).should('include', Cypress.env('conversationUrl'));
 
         // intercept API that drives the count
@@ -255,9 +241,6 @@ describe('Login Validation', () => {
 
         });
     });
-
-
-
 });
 
 

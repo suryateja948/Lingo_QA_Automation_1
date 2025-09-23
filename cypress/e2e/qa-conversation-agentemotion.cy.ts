@@ -1,27 +1,17 @@
 describe('Login Validation', () => {
-    //const loginUrl = 'https://qa.slingo.ai/auth';
-    //const conversationUrl = 'https://qa.slingo.ai/conversation';
-    //const dashboardUrl = 'https://qa.slingo.ai/dashboard';
-    // const validEmail = 'ravi.kumar@bpo.co.in';
-    // const validPassword = 'password';
     beforeEach(() => {
-        // cy.visit(loginUrl);
         cy.visit(Cypress.env('loginUrl'));
-        // cy.get('input[name="username"]').type(validEmail);
-        // cy.get('input[name="password"]').type(validPassword);
         cy.get('input[name="username"]').type(Cypress.env('username'));
         cy.get('input[name="password"]').type(Cypress.env('password'));
         cy.get('button[type="submit"]').click();
         cy.contains('Login Successful!', { timeout: 8000 }).should('be.visible');
-        //cy.url({ timeout: 8000 }).should('include', dashboardUrl)
         cy.url({ timeout: 8000 }).should('include', Cypress.env('dashboardUrl'));
         cy.contains('Conversations').click();
         cy.get('app-conversation', { timeout: 10000 }).should('be.visible');
-        //cy.url({ timeout: 8000 }).should('include', conversationUrl)
         cy.url({ timeout: 8000 }).should('include', Cypress.env('conversationUrl'));
     });
 
-    it('should interact with Agent Emotion dropdown for all options and clear it', () => {
+    it("should interact with the Agent Emotion dropdown, select all available options, and clear the selection correctly", () => {
         // Step 1: Open Agent Emotion
         cy.get('.p-dropdown-label', { timeout: 10000 })
             .contains('Agent Emotion')
@@ -62,12 +52,8 @@ describe('Login Validation', () => {
         cy.get('.dropdown-button').eq(2).within(() => {
             // Confirm current selection is 'Neutral'
             cy.get('.p-dropdown-label').should('contain.text', 'Neutral');
-
-
         });
-
         cy.wait(3000);
-
         // Optional blur click
         cy.get('body').click(0, 0);
 
