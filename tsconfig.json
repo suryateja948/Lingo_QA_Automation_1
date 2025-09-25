@@ -33,15 +33,11 @@
       "module": "commonjs"
     }
   },
-//   "include": [
-//     "next-env.d.ts",
-//     "**/*.ts",
-//     "**/*.tsx"
-//   ],
 "include": [
   "next-env.d.ts",
   "cypress/**/*.ts",
-  "cypress/**/*.tsx"
+  "cypress/**/*.tsx",
+  "cypress/support/index.d.ts"
 ],
   "exclude": [
     "**/node_modules",

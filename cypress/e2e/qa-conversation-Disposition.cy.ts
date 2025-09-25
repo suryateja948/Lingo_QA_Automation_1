@@ -28,7 +28,7 @@ describe('Login Validation', () => {
             .contains('Connected')
             .click();
 
-        cy.wait(3000); // Let UI update
+       cy.wait(3000); // Let UI update
 
         // Step 5: Reopen same dropdown again
         cy.get('button.dropdown-button').eq(4).click();
