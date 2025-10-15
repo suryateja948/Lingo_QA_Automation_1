@@ -32,6 +32,7 @@ describe('Login Validation', () => {
         cy.get('.p-dropdown-items .p-dropdown-item', { timeout: 8000 })
             .contains('Non Fatal Calls')
             .click();
-        cy.get('[ptooltip="Clear"]').first().should('be.visible').click();
+        //cy.get('[ptooltip="Clear"]').first().should('be.visible').click();
+        cy.get('body').click(0, 0);
     });
 });

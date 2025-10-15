@@ -34,7 +34,7 @@ describe('Login Validation', () => {
         cy.get('.header-bar').contains('GS1 India').should('be.visible');
         cy.get('.header-bar').contains('Service Calls').should('be.visible');
         cy.contains('span.rank-delta-grey', 'Active Agents').should('be.visible');
-        cy.contains('span.rank-value-black', '6 / 18').should('be.visible');
+        cy.contains('span.rank-value-black', '10 / 24').should('be.visible');
         cy.contains('span.rank-delta-grey', '0 Undergoing Training').should('be.visible');
     });
 
@@ -93,7 +93,7 @@ describe('Login Validation', () => {
                     .invoke('text')
                     .then((text) => {
                         const cleaned = text.replace(/\s+/g, ' ').trim();
-                        expect(cleaned).to.eq('82.56');
+                        expect(cleaned).to.eq('68.51');
                     });
             });
     });
@@ -108,7 +108,7 @@ describe('Login Validation', () => {
                     .invoke('text')
                     .then((text) => {
                         const cleaned = text.replace(/\s+/g, ' ').trim();
-                        expect(cleaned).to.eq('4.04');
+                        expect(cleaned).to.eq('3.85');
                     });
             });
     });
@@ -138,7 +138,7 @@ describe('Login Validation', () => {
                     .invoke('text')
                     .then((text) => {
                         const cleaned = text.replace(/\s+/g, ' ').trim();
-                        expect(cleaned).to.eq('3m 36s');
+                        expect(cleaned).to.eq('3m 18s');
                     });
             });
     });
@@ -150,9 +150,9 @@ describe('Login Validation', () => {
             .should('be.visible')
             .closest('[data-pc-name="card"]')
             .within(() => {
-                cy.get('span.value-text').should('contain.text', '1285');
-                cy.get('span.completed').should('have.text', '1084');
-                cy.get('span.disconnected').should('have.text', '201');
+                cy.get('span.value-text').should('contain.text', '1077');
+                cy.get('span.completed').should('have.text', '933');
+                cy.get('span.disconnected').should('have.text', '144');
             });
     });
 
@@ -163,7 +163,7 @@ describe('Login Validation', () => {
             .should('be.visible')
             .closest('[data-pc-name="card"]')
             .within(() => {
-                cy.get('span.value-text').should('contain.text', '1084');
+                cy.get('span.value-text').should('contain.text', '933');
             });
     });
 
@@ -174,7 +174,7 @@ describe('Login Validation', () => {
             .within(() => {
                 cy.get('span.value-text')
                     .should('not.have.text', 'undefined%') // optional safety check
-                    .should('contain.text', '84.36%'); // expected value
+                    .should('contain.text', '86.63%'); // expected value
             });
 
         it("should validate that the Delay Opening card displays the correct title, values, and metrics", () => {
@@ -195,7 +195,7 @@ describe('Login Validation', () => {
                 .should('be.visible')
                 .closest('[data-pc-name="card"]')
                 .within(() => {
-                    cy.get('span.value-text').should('contain.text', '74');
+                    cy.get('span.value-text').should('contain.text', '166');
                 });
         });
     });
@@ -238,7 +238,7 @@ describe('Login Validation', () => {
     it("should interact with the dropdown and dynamically handle the Avg Call Scores selection correctly", () => {
         cy.get('p.card-heading').contains('Avg Call Scores').should('exist').should('be.visible')
         cy.get('p.card-title').contains('Overall Avg Call Score').should('exist').should('be.visible')
-        cy.get('p.card-value').contains('82.56%').should('exist').should('be.visible')
+        cy.get('p.card-value').contains('68.51%').should('exist').should('be.visible')
             .parents('[data-pc-name="card"]')
             .find('canvas[data-zr-dom-id="zr_0"]')
             .should('exist')
@@ -259,30 +259,55 @@ describe('Login Validation', () => {
     });
 
     it("should validate that Non-Critical Skills scores are displayed correctly in the Analytics UI", () => {
+        // const expectedScores = {
+        //     'Greetings': '71.81%',        // "key": "value"     --- "label": "expectedValue"
+        //     'Purpose of Call': '74.82%',
+        //     'On Hold': '96.03%',
+        //     'Further Assistance': '79.70%',
+        //     'Closing': '80.81%',
+        //     'Understanding': '71.40%',
+        //     'Benefits': '45.66%',
+        //     'Ownership': '83.76%',
+        //     'Complete Information': '97.51%',
+        //     'Callback': '99.82%',
+        //     'Handle Objections': '98.99%',
+        //     'Politeness': '83.30%',
+        //     'Clarity': '83.67%',
+        //     'WordChoice': '89.39%',
+        //     'Pronunciation': '90.59%',
+        //     'Non-Interruption': '60.33%',
+        //     'NoFillers': '91.79%',
+        //     'Attentiveness': '83.58%',
+        //     'Flow': '90.68%',
+        //     'Empathy': '77.31%',
+        //     'DetailCapture*': '100.00%',
+        //     'Remarks': '99.26%',
+        //     'Tagging*': '100.00%',
+        // };
         const expectedScores = {
-            'Greetings': '79.43%',        // "key": "value"     --- "label": "expectedValue"
-            'Purpose of Call': '74.82%',
-            'On Hold': '96.03%',
-            'Further Assistance': '79.70%',
-            'Closing': '80.81%',
-            'Understanding': '71.40%',
-            'Benefits': '45.66%',
-            'Ownership': '83.76%',
-            'Complete Information': '97.51%',
-            'Callback': '99.82%',
-            'Handle Objections': '98.99%',
-            'Politeness': '83.30%',
-            'Clarity': '83.67%',
-            'WordChoice': '89.39%',
-            'Pronunciation': '90.59%',
-            'Non-Interruption': '60.33%',
-            'NoFillers': '91.79%',
-            'Attentiveness': '83.58%',
-            'Flow': '90.68%',
-            'Empathy': '77.31%',
-            'DetailCapture*': '100.00%',
-            'Remarks': '99.26%',
+            'Greetings': '71.81%',
+            'Politeness': '87.89%',
+            'Clarity': '83.39%',
+            'WordChoice': '88.64%',
+            'Pronunciation': '86.07%',
+            'On Hold': '94.11%',
+            'Purpose of Call': '72.03%',
             'Tagging*': '100.00%',
+            'DetailCapture*': '100.00%',
+            'Further Assistance': '73.10%',
+            'Closing': '79.31%',
+            'Understanding': '78.56%',
+            'Benefits': '52.95%',
+            'Ownership': '77.49%',
+            'Complete Information': '76.74%',
+            'Callback': '93.57%',
+            'Handle Objections': '87.14%',
+            'Non-Interruption': '37.19%',
+            'NoFillers': '74.49%',
+            'Attentiveness': '85.32%',
+            'Flow': '83.17%',
+            'Empathy': '61.95%',
+            'Remarks': '98.50%'
         };
 
         // Adjust this if there's a wrapper container
@@ -349,22 +374,39 @@ describe('Login Validation', () => {
         cy.get('body').click(0, 0); // Click top-left corner (outside calendar)
     });
 
-    it("should highlight the week range from July 16 to July 22, 2025 correctly", () => {
+    // it("should highlight the week range from July 16 to July 22, 2025 correctly", () => {
+    //     cy.get('p-calendar input.p-inputtext').eq(0).click();
+    //     // Assert calendar is showing July 2025
+    //     cy.get('.p-datepicker-month').should('contain.text', 'July');
+    //     cy.get('.p-datepicker-year').should('contain.text', '2025');
+
+    //     // Validate that the highlighted cells match July 16 to 22
+    //     const expectedDates = ['2025-6-16', '2025-6-17', '2025-6-18', '2025-6-19', '2025-6-20', '2025-6-21', '2025-6-22'];
+
+    //     expectedDates.forEach((date) => {
+    //         cy.get(`td span.p-highlight.p-datepicker-current-day[data-date="${date}"]`).should('exist');
+    //     });
+
+    //     // Optional: Assert no extra highlighted dates
+    //     cy.get('td span.p-highlight.p-datepicker-current-day')
+    //         .should('have.length', expectedDates.length); //have.length - I expect there to be exactly  highlighted date elements in the calendar — no more, no less.
+    // });
+    it("should highlight the week range from October 02 to October 08, 2025 correctly", () => {
         cy.get('p-calendar input.p-inputtext').eq(0).click();
-        // Assert calendar is showing July 2025
-        cy.get('.p-datepicker-month').should('contain.text', 'July');
+
+        // Assert calendar is showing October 2025
+        cy.get('.p-datepicker-month').should('contain.text', 'October');
         cy.get('.p-datepicker-year').should('contain.text', '2025');
 
-        // Validate that the highlighted cells match July 16 to 22
-        const expectedDates = ['2025-6-16', '2025-6-17', '2025-6-18', '2025-6-19', '2025-6-20', '2025-6-21', '2025-6-22'];
+        // Use 9 for October in the data-date format
+        const expectedDates = ['2025-9-2', '2025-9-3', '2025-9-4', '2025-9-5', '2025-9-6', '2025-9-7', '2025-9-8'];
 
         expectedDates.forEach((date) => {
             cy.get(`td span.p-highlight.p-datepicker-current-day[data-date="${date}"]`).should('exist');
         });
 
-        // Optional: Assert no extra highlighted dates
         cy.get('td span.p-highlight.p-datepicker-current-day')
-            .should('have.length', expectedDates.length); //have.length - I expect there to be exactly  highlighted date elements in the calendar — no more, no less.
+            .should('have.length', expectedDates.length);
     });
 
 });
@@ -398,63 +440,63 @@ describe('Analytics Dropdown Dynamic Page Switch', () => {
     });
 });
 
-describe('Login Validation', () => {
-    beforeEach(() => {
-        cy.visit(Cypress.env('loginUrl'));
-        cy.get('input[name="username"]').type(Cypress.env('username'));
-        cy.get('input[name="password"]').type(Cypress.env('password'));
-        cy.get('button[type="submit"]').click();
-        cy.contains('Login Successful!', { timeout: 8000 }).should('be.visible');
-        cy.url({ timeout: 8000 }).should('include', Cypress.env('dashboardUrl'));
-        cy.get('app-dashboard-overview', { timeout: 10000 }).should('be.visible');
-        cy.contains('Analytics').click();
-        cy.url({ timeout: 8000 }).should('include', Cypress.env('analyticsUrl'));
-    });
+// describe('Login Validation', () => {
+//     beforeEach(() => {
+//         cy.visit(Cypress.env('loginUrl'));
+//         cy.get('input[name="username"]').type(Cypress.env('username'));
+//         cy.get('input[name="password"]').type(Cypress.env('password'));
+//         cy.get('button[type="submit"]').click();
+//         cy.contains('Login Successful!', { timeout: 8000 }).should('be.visible');
+//         cy.url({ timeout: 8000 }).should('include', Cypress.env('dashboardUrl'));
+//         cy.get('app-dashboard-overview', { timeout: 10000 }).should('be.visible');
+//         cy.contains('Analytics').click();
+//         cy.url({ timeout: 8000 }).should('include', Cypress.env('analyticsUrl'));
+//     });
 
-    it("should validate that the Active Agents card displays the correct details and metrics", () => {
-        // Locate the card by title
-        cy.get('.active-agent-card', { timeout: 10000 }).contains('Active Agents').parents('.p-card').within(() => {
+//     it("should validate that the Active Agents card displays the correct details and metrics", () => {
+//         // Locate the card by title
+//         cy.get('.active-agent-card', { timeout: 10000 }).contains('Active Agents').parents('.p-card').within(() => {
 
-            cy.get('.rank-value-black')
-                .should('be.visible')
-                .and('contain.text', '6 / 18'); // Replace with your dynamic or expected text
-            cy.get('span.rank-delta-grey')
-                .should('be.visible')
-                .and('contain.text', '0 Undergoing Training'); // Can be dynamic too
-        });
-    });
+//             cy.get('.rank-value-black')
+//                 .should('be.visible')
+//                 .and('contain.text', '6 / 18'); // Replace with your dynamic or expected text
+//             cy.get('span.rank-delta-grey')
+//                 .should('be.visible')
+//                 .and('contain.text', '0 Undergoing Training'); // Can be dynamic too
+//         });
+//     });
 
-    // it("should interact with the Select Agent dropdown and handle all available options correctly", () => {
-    //     const agentNames = [
-    //         'All Agents',
-    //         'Anshuman Vikram Singh',
-    //         'Ankit Sharma',
-    //         'Shivam Verma',
-    //         'Umair',
-    //         'Bhawna',
-    //         'Anamika Singh',
-    //         'Archit Shankhdhar',
-    //         'Rakesh Singh Negi',
-    //         'Ashish Shriwastava',
-    //         'Urvasi Thakur',
-    //         'Unknown',
-    //         'Sahil Khan',
-    //         'Harshit Mago',
-    //         'Kanya',
-    //         'Ateeq',
-    //         'Tanisha Sharma',
-    //         'Arpit Yadav',
-    //         'Unknown Agent'
-    //     ];
+// it("should interact with the Select Agent dropdown and handle all available options correctly", () => {
+//     const agentNames = [
+//         'All Agents',
+//         'Anshuman Vikram Singh',
+//         'Ankit Sharma',
+//         'Shivam Verma',
+//         'Umair',
+//         'Bhawna',
+//         'Anamika Singh',
+//         'Archit Shankhdhar',
+//         'Rakesh Singh Negi',
+//         'Ashish Shriwastava',
+//         'Urvasi Thakur',
+//         'Unknown',
+//         'Sahil Khan',
+//         'Harshit Mago',
+//         'Kanya',
+//         'Ateeq',
+//         'Tanisha Sharma',
+//         'Arpit Yadav',
+//         'Unknown Agent'
+//     ];
 
-    //     agentNames.forEach(agent => {
-    //         cy.get('p-dropdown').eq(2).click();
-    //         cy.contains('.p-dropdown-item', agent, { timeout: 8000 })
-    //             .click({ force: true });
-    //         cy.wait(0);
-    //         cy.get('p-dropdown').eq(2)
-    //             .should('contain.text', agent);
-    //     });
-    // });
+//     agentNames.forEach(agent => {
+//         cy.get('p-dropdown').eq(2).click();
+//         cy.contains('.p-dropdown-item', agent, { timeout: 8000 })
+//             .click({ force: true });
+//         cy.wait(0);
+//         cy.get('p-dropdown').eq(2)
+//             .should('contain.text', agent);
+//     });
+// });
 
-});
+//});

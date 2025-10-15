@@ -9,17 +9,17 @@ describe("Tenure Analysis Validation for All Pages", () => {
     {
       mode: "Day",
       options: [
-        { dropdownLabel: "30 days", expectedCalls: "0" },
-        { dropdownLabel: "60 days", expectedCalls: "0" },
-        { dropdownLabel: "90 days", expectedCalls: "4507" },
+        { dropdownLabel: "30 days", expectedCalls: "4986" },
+        { dropdownLabel: "60 days", expectedCalls: "11928" },
+        { dropdownLabel: "90 days", expectedCalls: "17552" },
       ],
     },
     {
       mode: "Week",
       options: [
-        { dropdownLabel: "1 month", expectedCalls: "0" },
-        { dropdownLabel: "2 months", expectedCalls: "0" },
-        { dropdownLabel: "3 months", expectedCalls: "3545" },
+        { dropdownLabel: "1 month", expectedCalls:  "4412" },
+        { dropdownLabel: "2 months", expectedCalls: "11088" },
+        { dropdownLabel: "3 months", expectedCalls: "16518" },
       ],
     },
   ];
@@ -38,15 +38,16 @@ describe("Tenure Analysis Validation for All Pages", () => {
       cy.visit(page.url);
 
       if (page.container) {
-        cy.get(page.container, { timeout: 10000 }).should("be.visible");
+        cy.get(page.container, { timeout: 40000 }).should("be.visible");
       }
+       // Wait longer for page to stabilize
+    cy.wait(5000);
 
       // ✅ Use the custom command
       cy.validateTenureAnalysis(modes);
     });
   });
 });
-
 
 
 

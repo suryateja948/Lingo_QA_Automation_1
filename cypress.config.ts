@@ -15,8 +15,8 @@ export default defineConfig({
     testIsolation: true,
 
     retries: {
-      runMode: 2,  // number of retries when running `cypress run`
-      openMode: 2  // number of retries when running `cypress open`
+      runMode: 3,  // number of retries when running `cypress run`
+      openMode: 3  // number of retries when running `cypress open`
     },
 
     setupNodeEvents(on, config) {

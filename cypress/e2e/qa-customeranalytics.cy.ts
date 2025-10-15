@@ -47,9 +47,9 @@ describe('Login Validation', () => {
             .should('be.visible')
             .closest('[data-pc-name="card"]')
             .within(() => {
-                cy.get('span.value-text').should('contain.text', '1285');
-                cy.get('span.completed').should('have.text', '1084');
-                cy.get('span.disconnected').should('have.text', '201');
+                cy.get('span.value-text').should('contain.text', '1077');
+                cy.get('span.completed').should('have.text', '933');
+                cy.get('span.disconnected').should('have.text', '144');
             });
     });
 
@@ -79,7 +79,7 @@ describe('Login Validation', () => {
             .should('be.visible')
             .closest('[data-pc-name="card"]')
             .within(() => {
-                cy.get('span.value-text').should('contain.text', '201');
+                cy.get('span.value-text').should('contain.text', '144');
             });
     });
 
@@ -109,7 +109,7 @@ describe('Login Validation', () => {
             .should('be.visible')
             .closest('[data-pc-name="card"]')
             .within(() => {
-                cy.get('span.value-text').should('contain.text', '74');
+                cy.get('span.value-text').should('contain.text', '166');
             });
     });
 
@@ -129,9 +129,9 @@ describe('Login Validation', () => {
             .and('be.visible');
 
         const sentiments = [
-            { label: 'Positive', expected: '48' },
-            { label: 'Neutral', expected: '911' },
-            { label: 'Negative', expected: '125' }
+            { label: 'Positive', expected: '101' },
+            { label: 'Neutral', expected: '691' },
+            { label: 'Negative', expected: '139' }
         ];
 
         cy.get('lingo-stacked-bar-chart').within(() => {
@@ -315,31 +315,47 @@ describe('Login Validation', () => {
         cy.get('body').click(0, 0); // Click top-left corner (outside calendar)
     });
 
-    it("should highlight the week range from July 16 to July 22, 2025 correctly", () => {
-        // Click on the Date Range calendar input (assuming it's eq(1), update if needed)
-        cy.get('.header-container .p-dropdown-trigger').first().click();
-        cy.get('.p-dropdown-item').contains('Customer Analytics').click();
-        cy.get('span.p-dropdown-label').first().should('have.text', 'Customer Analytics');
-        cy.contains('Customer Analytics').should('be.visible');
+    // it("should highlight the week range from July 16 to July 22, 2025 correctly", () => {
+    //     // Click on the Date Range calendar input (assuming it's eq(1), update if needed)
+    //     cy.get('.header-container .p-dropdown-trigger').first().click();
+    //     cy.get('.p-dropdown-item').contains('Customer Analytics').click();
+    //     cy.get('span.p-dropdown-label').first().should('have.text', 'Customer Analytics');
+    //     cy.contains('Customer Analytics').should('be.visible');
 
+    //     cy.get('p-calendar input.p-inputtext').eq(0).click();
+
+    //     // Assert calendar is showing July 2025
+    //     cy.get('.p-datepicker-month').should('contain.text', 'July');
+    //     cy.get('.p-datepicker-year').should('contain.text', '2025');
+
+    //     // Validate that the highlighted cells match July 16 to 22
+    //     const expectedDates = ['2025-6-16', '2025-6-17', '2025-6-18', '2025-6-19', '2025-6-20', '2025-6-21', '2025-6-22'];
+
+    //     expectedDates.forEach((date) => {
+    //         cy.get(`td span.p-highlight.p-datepicker-current-day[data-date="${date}"]`).should('exist');
+    //     });
+
+    //     // Optional: Assert no extra highlighted dates
+    //     cy.get('td span.p-highlight.p-datepicker-current-day')
+    //         .should('have.length', expectedDates.length); //have.length - I expect there to be exactly  highlighted date elements in the calendar — no more, no less.
+    // });
+it("should highlight the week range from October 02 to October 08, 2025 correctly", () => {
         cy.get('p-calendar input.p-inputtext').eq(0).click();
 
-        // Assert calendar is showing July 2025
-        cy.get('.p-datepicker-month').should('contain.text', 'July');
+        // Assert calendar is showing October 2025
+        cy.get('.p-datepicker-month').should('contain.text', 'October');
         cy.get('.p-datepicker-year').should('contain.text', '2025');
 
-        // Validate that the highlighted cells match July 16 to 22
-        const expectedDates = ['2025-6-16', '2025-6-17', '2025-6-18', '2025-6-19', '2025-6-20', '2025-6-21', '2025-6-22'];
+        // Use 9 for October in the data-date format
+        const expectedDates = ['2025-9-2', '2025-9-3', '2025-9-4', '2025-9-5', '2025-9-6', '2025-9-7', '2025-9-8'];
 
         expectedDates.forEach((date) => {
             cy.get(`td span.p-highlight.p-datepicker-current-day[data-date="${date}"]`).should('exist');
         });
 
-        // Optional: Assert no extra highlighted dates
         cy.get('td span.p-highlight.p-datepicker-current-day')
-            .should('have.length', expectedDates.length); //have.length - I expect there to be exactly  highlighted date elements in the calendar — no more, no less.
+            .should('have.length', expectedDates.length);
     });
-
     // it('should highlight full month of August 2025 in Date Range', () => {
     //     // Step 1: Select 'Customer Analytics' from dropdown
     //     cy.get('.header-container .p-dropdown-trigger').first().click();

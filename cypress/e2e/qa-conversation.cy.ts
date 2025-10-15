@@ -160,25 +160,43 @@ describe('Login Validation', () => {
         cy.get('body').click(0, 0); // Click top-left corner (outside calendar)
     });
 
-    it("should highlight the week range from July 16 to July 22, 2025 correctly", () => {
+    // it("should highlight the week range from July 16 to July 22, 2025 correctly", () => {
+    //     cy.get('p-calendar input.p-inputtext').eq(0).click();
+    //     // Assert calendar is showing July 2025
+    //     cy.get('.p-datepicker-month').should('contain.text', 'July');
+    //     cy.get('.p-datepicker-year').should('contain.text', '2025');
+
+    //     // Validate that the highlighted cells match July 16 to 22
+    //     const expectedDates = ['2025-6-16', '2025-6-17', '2025-6-18', '2025-6-19', '2025-6-20', '2025-6-21', '2025-6-22'];
+
+    //     expectedDates.forEach((date) => {
+    //         cy.get(`td span.p-highlight.p-datepicker-current-day[data-date="${date}"]`).should('exist');
+    //     });
+
+    //     // Optional: Assert no extra highlighted dates
+    //     cy.get('td span.p-highlight.p-datepicker-current-day')
+    //         .should('have.length', expectedDates.length); //have.length - I expect there to be exactly  highlighted date elements in the calendar — no more, no less.
+    // });
+
+    it("should highlight the week range from October 02 to October 08, 2025 correctly", () => {
         cy.get('p-calendar input.p-inputtext').eq(0).click();
-        // Assert calendar is showing July 2025
-        cy.get('.p-datepicker-month').should('contain.text', 'July');
+
+        // Assert calendar is showing October 2025
+        cy.get('.p-datepicker-month').should('contain.text', 'October');
         cy.get('.p-datepicker-year').should('contain.text', '2025');
 
-        // Validate that the highlighted cells match July 16 to 22
-        const expectedDates = ['2025-6-16', '2025-6-17', '2025-6-18', '2025-6-19', '2025-6-20', '2025-6-21', '2025-6-22'];
+        // Use 9 for October in the data-date format
+        const expectedDates = ['2025-9-2', '2025-9-3', '2025-9-4', '2025-9-5', '2025-9-6', '2025-9-7', '2025-9-8'];
 
         expectedDates.forEach((date) => {
             cy.get(`td span.p-highlight.p-datepicker-current-day[data-date="${date}"]`).should('exist');
         });
 
-        // Optional: Assert no extra highlighted dates
         cy.get('td span.p-highlight.p-datepicker-current-day')
-            .should('have.length', expectedDates.length); //have.length - I expect there to be exactly  highlighted date elements in the calendar — no more, no less.
+            .should('have.length', expectedDates.length);
     });
 
-    it("should toggle the Disconnected Calls and Manual Audit options ON and OFF correctly", () => {
+    it("should toggle the Disconnected Calls and Manual Audit , Good Calls Repository  options ON and OFF correctly", () => {
         // Disconnected Calls Toggle ON
         cy.get('#disconnectedToggle')
             .as('disconnected')
@@ -202,6 +220,19 @@ describe('Login Validation', () => {
         cy.get('@manual') // Alias Name 
             .uncheck({ force: true })
             .should('not.be.checked');
+
+        // Good Calls Repository Toggle ON
+        cy.get('#goodCallToggle')
+            .as('goodCalls')
+            .should('exist')
+            .check({ force: true })
+            .should('be.checked');
+
+        // Good Calls Repository Toggle OFF
+        cy.get('@goodCalls')
+            .uncheck({ force: true })
+            .should('not.be.checked');
+
     });
 
     it("should display the search input field and the search icon correctly", () => {

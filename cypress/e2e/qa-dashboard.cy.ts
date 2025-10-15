@@ -32,7 +32,7 @@ describe('Dashboard UI Validation', () => {
         cy.contains('span.agent-info.mt-2', 'Employee ID: 11').should('be.visible');
         cy.contains('span.agent-info', 'Role: Quality Analyst').should('be.visible');
         cy.contains('span.rank-label', 'Active Agents').should('be.visible');
-        cy.contains('span.rank-value', '6/18').should('be.visible');
+        cy.contains('span.rank-value', '10/24').should('be.visible');
         cy.contains('span.rank-delta-grey', '0 Undergoing Training').should('be.visible');
     });
 
@@ -43,9 +43,9 @@ describe('Dashboard UI Validation', () => {
             .should('be.visible')
             .closest('[data-pc-name="card"]')
             .within(() => {
-                cy.get('span.value-text').should('contain.text', '1285');
-                cy.get('span.completed').should('have.text', '1084');
-                cy.get('span.disconnected').should('have.text', '201');
+                cy.get('span.value-text').should('contain.text', '1077');
+                cy.get('span.completed').should('have.text', '933');
+                cy.get('span.disconnected').should('have.text', '144');
             });
     });
 
@@ -56,7 +56,7 @@ describe('Dashboard UI Validation', () => {
             .should('be.visible')
             .closest('[data-pc-name="card"]')
             .within(() => {
-                cy.get('span.value-text').should('contain.text', '74');
+                cy.get('span.value-text').should('contain.text', '166');
             });
     });
 
@@ -70,7 +70,7 @@ describe('Dashboard UI Validation', () => {
                 cy.get('span.value-text')
                     .invoke('text')
                     .then((text) => {
-                        expect(text.replace(/\s+/g, ' ').trim()).to.contain('90h 46m');
+                        expect(text.replace(/\s+/g, ' ').trim()).to.contain('74h 29m');
                     });
             });
     });
@@ -85,7 +85,7 @@ describe('Dashboard UI Validation', () => {
                 cy.get('span.value-text')
                     .invoke('text')
                     .then((text) => {
-                        expect(text.replace(/\s+/g, ' ').trim()).to.contain('3m 36s');
+                        expect(text.replace(/\s+/g, ' ').trim()).to.contain('3m 18s');
                     });
             });
     });
@@ -100,7 +100,7 @@ describe('Dashboard UI Validation', () => {
                 cy.get('span.value-text')
                     .invoke('text')
                     .then((text) => {
-                        expect(text.replace(/\s+/g, ' ').trim()).to.contain('34s');
+                        expect(text.replace(/\s+/g, ' ').trim()).to.contain('8s');
                     });
             });
     });
@@ -145,7 +145,7 @@ describe('Dashboard UI Validation', () => {
                 cy.get('span.value-text')
                     .invoke('text')
                     .then((text) => {
-                        expect(text.replace(/\s+/g, ' ').trim()).to.contain('5m');
+                        expect(text.replace(/\s+/g, ' ').trim()).to.contain('4m 46s');
                     });
             });
     });
@@ -160,7 +160,7 @@ describe('Dashboard UI Validation', () => {
                 cy.get('span.value-text')
                     .invoke('text')
                     .then((text) => {
-                        expect(text.replace(/\s+/g, ' ').trim()).to.contain('34.69% (376)');
+                        expect(text.replace(/\s+/g, ' ').trim()).to.contain('26.05% (243)');
                     });
             });
     });
@@ -175,7 +175,7 @@ describe('Dashboard UI Validation', () => {
                 cy.get('span.value-text')
                     .invoke('text')
                     .then((text) => {
-                        expect(text.replace(/\s+/g, ' ').trim()).to.contain('67.34% (730)');
+                        expect(text.replace(/\s+/g, ' ').trim()).to.contain('67.42% (629)');
                     });
             });
     });
@@ -185,7 +185,7 @@ describe('Dashboard UI Validation', () => {
             .contains('.score-label', 'Avg Call Score')
             .parents('.score-item')
             .find('.score-value')
-            .should('contain.text', '82.56 / 100')
+            .should('contain.text', '68.51 / 100')
             .should('be.visible')
     });
 
@@ -199,7 +199,7 @@ describe('Dashboard UI Validation', () => {
                     .invoke('text')
                     .then((text) => {
                         const cleaned = text.replace(/\s+/g, ' ').trim();
-                        expect(cleaned).to.eq('4.04 / 5');
+                        expect(cleaned).to.eq('3.85 / 5');
                     });
             });
     });
@@ -346,22 +346,24 @@ describe('Dashboard UI Validation', () => {
         cy.get('body').click(0, 0); // Click top-left corner (outside calendar)
     });
 
-    it("should highlight the week range from July 16 to July 22, 2025 correctly", () => {
+
+
+    it("should highlight the week range from October 02 to October 08, 2025 correctly", () => {
         cy.get('p-calendar input.p-inputtext').eq(0).click();
-        // Assert calendar is showing July 2025
-        cy.get('.p-datepicker-month').should('contain.text', 'July');
+
+        // Assert calendar is showing October 2025
+        cy.get('.p-datepicker-month').should('contain.text', 'October');
         cy.get('.p-datepicker-year').should('contain.text', '2025');
 
-        // Validate that the highlighted cells match July 16 to 22
-        const expectedDates = ['2025-6-16', '2025-6-17', '2025-6-18', '2025-6-19', '2025-6-20', '2025-6-21', '2025-6-22'];
+        // Use 9 for October in the data-date format
+        const expectedDates = ['2025-9-2', '2025-9-3', '2025-9-4', '2025-9-5', '2025-9-6', '2025-9-7', '2025-9-8'];
 
         expectedDates.forEach((date) => {
             cy.get(`td span.p-highlight.p-datepicker-current-day[data-date="${date}"]`).should('exist');
         });
 
-        // Optional: Assert no extra highlighted dates
         cy.get('td span.p-highlight.p-datepicker-current-day')
-            .should('have.length', expectedDates.length); //have.length - I expect there to be exactly  highlighted date elements in the calendar — no more, no less.
+            .should('have.length', expectedDates.length);
     });
 
     it("should interact with the dropdown and dynamically handle the Call Sentiments selection correctly", () => {
@@ -386,7 +388,7 @@ describe('Dashboard UI Validation', () => {
     it("should interact with the dropdown and dynamically handle the Avg Call Scores selection correctly", () => {
         cy.get('p.card-heading').contains('Avg Call Scores').should('exist').should('be.visible')
         cy.get('p.card-title').contains('Overall Avg Call Score').should('exist').should('be.visible')
-        cy.get('p.card-value').contains('82.56%').should('exist').should('be.visible')
+        cy.get('p.card-value').contains('68.51%').should('exist').should('be.visible')
             .parents('[data-pc-name="card"]')
             .find('canvas[data-zr-dom-id="zr_0"]')
             .should('exist')
@@ -395,7 +397,7 @@ describe('Dashboard UI Validation', () => {
 
     it("should interact with the dropdown and dynamically handle the Avg Handling Time selection correctly", () => {
         cy.get('p.card-heading').contains('Avg Handling Time').should('exist').should('be.visible')
-        cy.get('p.card-title').contains('For 1084 Calls').should('exist').should('be.visible')
+        cy.get('p.card-title').contains('For 933 Calls').should('exist').should('be.visible')
             .parents('[data-pc-name="card"]')
             .find('canvas[data-zr-dom-id="zr_0"]')
             .should('exist')
@@ -403,83 +405,104 @@ describe('Dashboard UI Validation', () => {
     });
 
     it("should display the Agent Performance cards for Best, Average, and Worst correctly", () => {
-        cy.get('p.card-heading').contains('Agent Performance - Best, Average and Worst')
-            .should('exist').should('be.visible');
-        cy.get('p.card-title').contains('Total Agents')
-            .should('exist').should('be.visible');
-        cy.get('p.card-value').contains('6')
-            .should('exist').should('be.visible');
-        cy.get('button.view-more').should('be.visible').invoke('text').then(text => {
-            expect(text.trim()).to.eq('VIEW MORE');
-        });
-        cy.get('button.view-more').click();
-        cy.get('button.view-more').should('be.visible').invoke('text').then(text => {
-            expect(text.trim()).to.eq('VIEW LESS');
-        });
+    cy.get('p.card-heading').contains('Agent Performance - Best, Average and Worst')
+        .should('exist').should('be.visible');
+    cy.get('p.card-title').contains('Total Agents')
+        .should('exist').should('be.visible');
+    cy.get('p.card-value').contains('10')
+        .should('exist').should('be.visible');
+    
+    // Test VIEW MORE/VIEW LESS button
+    cy.get('button.view-more').should('be.visible').invoke('text').then(text => {
+        expect(text.trim()).to.eq('VIEW MORE');
+    });
+    cy.get('button.view-more').click();
+    cy.get('button.view-more').should('be.visible').invoke('text').then(text => {
+        expect(text.trim()).to.eq('VIEW LESS');
+    });
 
-        cy.contains('Top Performers')
-            .parents('.performance-block') // go to the parent block
-            .within(() => {
-                cy.get('.performer-box').each(($el, index) => {
-                    cy.wrap($el).within(() => {
-                        cy.get('.tail', { timeout: 10000 }).within(() => {
-                            cy.get('span.p-element').invoke('text').then(name => {
-                                cy.log(`Top Performer ${index + 1} Name: ${name.trim()}`);
-                            });
-
-                            cy.get('span.agent-score').invoke('text').then(score => {
-                                cy.log(`Top Performer ${index + 1} Score: ${score.trim()}`);
-                            });
-                        });
-                    });
-                });
-            });
-
-        cy.get('.performance-block') // gets all performance blocks (Top, Better, Worst)
-            .contains('Getting Better') // narrows down to the correct section
-            .parents('.performance-block') // navigate to parent block
-            .within(() => {
-                cy.get('.performer-box').each(($el, index) => {
-                    cy.wrap($el).within(() => {
-                        cy.get('.tail.d-flex').within(() => {
-                            cy.get('span.p-element').invoke('text').then(name => {
-                                cy.log(`Agent ${index + 1} Name: ${name.trim()}`);
-                            });
-
-                            cy.get('span.agent-score').invoke('text').then(score => {
-                                cy.log(`Agent ${index + 1} Score: ${score.trim()}`);
-                            });
-                        });
-                    });
-                });
-            });
-
-
-        cy.contains('Needs Attention')
-            .parents('.performance-block')
-            .within(() => {
-                cy.get('p.no-agents').then($noAgents => {
-                    if ($noAgents.length > 0) {
-                        cy.wrap($noAgents).should('contain.text', 'No Agents Found!');
-                        cy.log('No agents found under Needs Attention');
-                    } else {
-                        cy.get('.performer-box').each(($el, index) => {
-                            cy.wrap($el).within(() => {
-                                cy.get('.tail.d-flex').within(() => {
-                                    cy.get('span.p-element').invoke('text').then(name => {
-                                        cy.log(`Needs Attention Agent ${index + 1} Name: ${name.trim()}`);
-                                    });
-
-                                    cy.get('span.agent-score').invoke('text').then(score => {
-                                        cy.log(`Needs Attention Agent ${index + 1} Score: ${score.trim()}`);
-                                    });
+    // Test Top Performers section
+    cy.contains('Top Performers')
+        .parents('.performance-block')
+        .within(() => {
+            cy.get('p.no-agents').then($noAgents => {
+                if ($noAgents.length > 0) {
+                    // Handle case when no agents found
+                    cy.wrap($noAgents).should('have.text', 'No Agents Found!');
+                    cy.log('No agents found under Top Performers');
+                } else {
+                    // Handle case when agents are present
+                    cy.get('.performer-box').each(($el, index) => {
+                        cy.wrap($el).within(() => {
+                            cy.get('.tail', { timeout: 10000 }).within(() => {
+                                cy.get('span.p-element').invoke('text').then(name => {
+                                    cy.log(`Top Performer ${index + 1} Name: ${name.trim()}`);
+                                });
+                                cy.get('span.agent-score').invoke('text').then(score => {
+                                    cy.log(`Top Performer ${index + 1} Score: ${score.trim()}`);
                                 });
                             });
                         });
-                    }
-                });
+                    });
+                }
             });
-    });
+        });
+
+    // Test Getting Better section
+    cy.get('.performance-block')
+        .contains('Getting Better')
+        .parents('.performance-block')
+        .within(() => {
+            cy.get('p.no-agents').then($noAgents => {
+                if ($noAgents.length > 0) {
+                    // Handle case when no agents found
+                    cy.wrap($noAgents).should('have.text', 'No Agents Found!');
+                    cy.log('No agents found under Getting Better');
+                } else {
+                    // Handle case when agents are present
+                    cy.get('.performer-box').each(($el, index) => {
+                        cy.wrap($el).within(() => {
+                            cy.get('.tail.d-flex').within(() => {
+                                cy.get('span.p-element').invoke('text').then(name => {
+                                    cy.log(`Agent ${index + 1} Name: ${name.trim()}`);
+                                });
+                                cy.get('span.agent-score').invoke('text').then(score => {
+                                    cy.log(`Agent ${index + 1} Score: ${score.trim()}`);
+                                });
+                            });
+                        });
+                    });
+                }
+            });
+        });
+
+    // Test Needs Attention section
+    cy.contains('Needs Attention')
+        .parents('.performance-block')
+        .within(() => {
+            cy.get('p.no-agents').then($noAgents => {
+                if ($noAgents.length > 0) {
+                    // Handle case when no agents found
+                    cy.wrap($noAgents).should('have.text', 'No Agents Found!');
+                    cy.log('No agents found under Needs Attention');
+                } else {
+                    // Handle case when agents are present
+                    cy.get('.performer-box').each(($el, index) => {
+                        cy.wrap($el).within(() => {
+                            cy.get('.tail.d-flex').within(() => {
+                                cy.get('span.p-element').invoke('text').then(name => {
+                                    cy.log(`Needs Attention Agent ${index + 1} Name: ${name.trim()}`);
+                                });
+                                cy.get('span.agent-score').invoke('text').then(score => {
+                                    cy.log(`Needs Attention Agent ${index + 1} Score: ${score.trim()}`);
+                                });
+                            });
+                        });
+                    });
+                }
+            });
+        });
+});
 
     it("should verify that the Cumulative SOP Graph canvas is rendered correctly", () => {
         cy.contains('Cumulative SOP Graph')
